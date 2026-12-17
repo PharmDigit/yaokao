@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5JZFW2DB"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+</script>
+<!-- End Google Tag Manager -->
 <title>药考题铺</title>
 <meta name="description" content="执业药师（药学类）练习题。四科模拟卷共 2000 题，100 道免费样题，每题都有答案和解析。">
 <link rel="canonical" href="https://www.yaokao.org/">
@@ -115,7 +123,7 @@ footer{border-top:1.5px solid var(--line);color:var(--mut);font-size:14px}
 <details><summary>有中药学类的题吗？</summary><p>目前只有药学类。药事管理与法规是两类考生的共同科目，中药学类考生也可以练。</p></details>
 <details><summary>题目有错怎么办？</summary><p>法规和用药信息会更新，请以现行法规、药品说明书和官方考试大纲为准。</p></details>
 </div></div></section>
-<footer class="band"><div class="in">药考题铺由 PharmDigit 制作，是独立练习网站，与国家药品监督管理局、人事考试机构没有关联。内容仅供备考学习，不作为用药建议。联系邮箱：support@pharmdigit.com</div></footer>
+<footer class="band"><div class="in">药考题铺由 PharmDigit 制作，是独立练习网站，与国家药品监督管理局、人事考试机构没有关联。内容仅供备考学习，不作为用药建议。联系邮箱：support@pharmdigit.com。本网站使用 Google Analytics 统计访问和操作次数，不发送您的手机号、邮箱或答题内容。</div></footer>
 
 <style>
 dialog{border:0;border-radius:16px;padding:26px;width:min(440px,calc(100vw - 32px));background:var(--card);color:var(--ink)}dialog::backdrop{background:#000a}
@@ -311,6 +319,9 @@ const note=(h,p)=>show(`<h2>${h}</h2><p>${p}</p><div class="act"><button class="
 const PH="@phone.yaokao.org",tel=v=>{const t=v.normalize("NFKC").replace(/[\s()-]/g,"").replace(/^(\+|00)86/,"");return /^1[3-9]\d{9}$/.test(t)?t:""},
  acct=()=>{const v=$("em").value.trim(),t=tel(v);if(t)return t+PH;if(v.includes("@"))return v;throw fail("请输入 11 位手机号，或完整的邮箱。")},
  who=()=>{const m=user&&user.email||"";return m.endsWith(PH)?"手机号 "+m.slice(0,-PH.length):m};
+// Google Analytics：只记录操作，不发送手机号、邮箱或答案
+const track=(n,p)=>{try{gtag("event",n,p||{})}catch(e){}},
+ item=b=>({currency:"CNY",value:b==="all"?600:200,items:[{item_id:b,item_name:IT(b).name,price:b==="all"?600:200,quantity:1}]});
 const MSG={"auth/invalid-email":"邮箱格式不正确。","auth/email-already-in-use":"这个手机号或邮箱已注册，请直接登录。PharmDigit 各网站共用账户。","auth/weak-password":"密码至少需要 6 位。","auth/wrong-password":"手机号、邮箱或密码不正确。","auth/user-not-found":"手机号、邮箱或密码不正确。","auth/invalid-credential":"手机号、邮箱或密码不正确。","auth/invalid-login-credentials":"手机号、邮箱或密码不正确。","auth/too-many-requests":"尝试次数过多，请稍后再试。","auth/network-request-failed":"无法连接登录服务，请检查网络后重试。","auth/popup-closed-by-user":"登录窗口已关闭。","auth/popup-blocked":"浏览器拦截了登录窗口，请允许弹出窗口，或用邮箱登录。"};
 const msg=e=>MSG[e&&e.code]||(e&&e.show)||"操作没有成功，请稍后再试。";
 const fail=t=>Object.assign(new Error(t),{show:t});
@@ -340,9 +351,9 @@ async function signed(){const f=after;after=null;shut();draw();if(f)f()}
 dlg.addEventListener("submit",async e=>{
  const f=e.target,say=t=>{f.querySelector(".err").textContent=t};e.preventDefault();const b=f.querySelector("button");b.disabled=true;say("");
  try{
-  if(f.dataset.m==="beta"){const j=await post(CFG.beta,{code:$("bc").value.trim(),app:"yaokao"});await check();draw();const g=Object.keys(BK).filter(has),inc=a=>(a||[]).includes("yaokao");if(inc(j.granted)&&g.length)note("已开通",g.map(b=>`${BK[b].name}${till(b)}。`).join("<br>"));else if(inc(j.kept))note("不需要使用","您的账户已经开通，而且有效期更长。");else say("这个码不能用于药考题铺。");return}
+  if(f.dataset.m==="beta"){const j=await post(CFG.beta,{code:$("bc").value.trim(),app:"yaokao"});await check();draw();const g=Object.keys(BK).filter(has),inc=a=>(a||[]).includes("yaokao");if(inc(j.granted))track("redeem_code");if(inc(j.granted)&&g.length)note("已开通",g.map(b=>`${BK[b].name}${till(b)}。`).join("<br>"));else if(inc(j.kept))note("不需要使用","您的账户已经开通，而且有效期更长。");else say("这个码不能用于药考题铺。");return}
   const em=acct(),pw=$("pw").value;await boot();
-  if(f.dataset.m==="up"){const c=await auth.createUserWithEmailAndPassword(em,pw);user=c.user}
+  if(f.dataset.m==="up"){const c=await auth.createUserWithEmailAndPassword(em,pw);user=c.user;track("sign_up",{method:em.endsWith(PH)?"phone":"email"})}
   else{const c=await auth.signInWithEmailAndPassword(em,pw);user=c.user}
   await check();signed();
  }catch(x){say(f.dataset.m==="beta"&&x.status?(x.status===409?`当前账户（${who()}）已经用过这个码。`:x.status===410?"这个码已过期或名额已满。":x.status===422?"这个码不能用于药考题铺。":x.status===404?"这个码无效，请检查后重新输入。":msg(x)):msg(x))}finally{b.disabled=false}});
@@ -361,7 +372,7 @@ async function buy(b){
 async function pay(b){
  if(!$("agree").checked)return say("请先勾选上面的说明。");
  const k=b.dataset.b;b.disabled=true;say("正在打开付款页面…");
- try{await user.getIdToken(true);const j=await post(CFG.checkout,{priceId:IT(k).price});if(!j.url)throw fail("无法打开付款页面，请稍后再试。");LS.set("yk-buying",k);location.assign(j.url)}
+ try{await user.getIdToken(true);const j=await post(CFG.checkout,{priceId:IT(k).price});if(!j.url)throw fail("无法打开付款页面，请稍后再试。");LS.set("yk-buying",k);track("begin_checkout",item(k));location.assign(j.url)}
  catch(e){say(e.status?"无法打开付款页面，请稍后再试，或写信到 support@pharmdigit.com。":msg(e));b.disabled=false}}
 async function back(){
  const q=new URLSearchParams(location.search).get("yk_checkout");if(!q)return;
@@ -373,7 +384,7 @@ async function back(){
 async function back2(){
  show("<h2>正在确认付款</h2><p>通常只要几秒，请不要关闭页面。</p>");
  let b=LS.get("yk-buying","y2");if(!IT(b))b="y2";
- for(let i=0;i<15;i++){await check();if(b==="all"?passes.all&&passes.all.access:has(b)){LS.set("yk-buying",null);if(b==="all"){draw();return note("已开通",`四科全部开通，可使用到 ${day(passes.all.expiresAt)}。现在就可以开始做题。`)}bk=b;LS.set("yk-bank",bk);draw();return note("已开通",`${BK[b].name}${till(b)}。现在就可以开始做题。`)}await new Promise(r=>setTimeout(r,2000))}
+ for(let i=0;i<15;i++){await check();if(b==="all"?passes.all&&passes.all.access:has(b)){LS.set("yk-buying",null);track("purchase",{transaction_id:Date.now()+"-"+Math.random().toString(36).slice(2,8),...item(b)});if(b==="all"){draw();return note("已开通",`四科全部开通，可使用到 ${day(passes.all.expiresAt)}。现在就可以开始做题。`)}bk=b;LS.set("yk-bank",bk);draw();return note("已开通",`${BK[b].name}${till(b)}。现在就可以开始做题。`)}await new Promise(r=>setTimeout(r,2000))}
  draw();note("付款还在处理","请过几分钟刷新页面。如果仍未开通，请写信到 support@pharmdigit.com。不要重复付款。")}
 
 // ---- 首页 ----
