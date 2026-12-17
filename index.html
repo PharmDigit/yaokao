@@ -318,20 +318,21 @@ async function post(url,body){
 async function check(){try{const j=await post(CFG.bank,{});passes=j.passes||{y2:j};passErr=""}catch(e){passes={};passErr=msg(e)}}
 function login(mode="in"){
  const up=mode==="up";
- show(`<h2>${up?"注册账户":"登录"}</h2><p>${up?"注册后需要验证邮箱才能购买。":"已有 PharmDigit 账户可以直接登录。"}</p><form data-m="${mode}"><label for="em">邮箱</label><input id="em" type="email" autocomplete="email" required><label for="pw">密码</label><input id="pw" type="password" minlength="6" autocomplete="${up?"new-password":"current-password"}" required><p class="err" role="alert"></p><div class="act"><button class="main">${up?"注册":"登录"}</button><button type="button" data-x="google">用 Google 登录</button></div></form><button class="link" data-x="${up?"in":"up"}">${up?"已有账户，去登录":"没有账户，去注册"}</button>${up?"":'<button class="link" data-x="reset">忘记密码</button>'}<button class="link" data-x="shut">取消</button>`)}
+ show(`<h2>${up?"注册账户":"登录"}</h2><p>${up?"请核对邮箱是否正确，忘记密码时要用它找回。":"已有 PharmDigit 账户可以直接登录。"}</p><form data-m="${mode}"><label for="em">邮箱</label><input id="em" type="email" autocomplete="email" required><label for="pw">密码</label><input id="pw" type="password" minlength="6" autocomplete="${up?"new-password":"current-password"}" required><p class="err" role="alert"></p><div class="act"><button class="main">${up?"注册":"登录"}</button><button type="button" data-x="google">用 Google 登录</button></div></form><button class="link" data-x="${up?"in":"up"}">${up?"已有账户，去登录":"没有账户，去注册"}</button>${up?"":'<button class="link" data-x="reset">忘记密码</button>'}<button class="link" data-x="shut">取消</button>`)}
 async function signed(){const f=after;after=null;shut();draw();if(f)f()}
 dlg.addEventListener("submit",async e=>{
- const f=e.target;e.preventDefault();const b=f.querySelector("button");b.disabled=true;say("");
+ const f=e.target,say=t=>{f.querySelector(".err").textContent=t};e.preventDefault();const b=f.querySelector("button");b.disabled=true;say("");
  try{
-  if(f.dataset.m==="beta"){await post(CFG.beta,{code:$("bc").value.trim()});await check();draw();const g=Object.keys(BK).filter(has);if(g.length)note("已开通",g.map(b=>`${BK[b].name}${till(b)}。`).join("<br>"));else say("这个测试码不包含药考题铺。");return}
+  if(f.dataset.m==="beta"){const j=await post(CFG.beta,{code:$("bc").value.trim()});await check();draw();const g=Object.keys(BK).filter(has),inc=a=>(a||[]).includes("yaokao");if(inc(j.granted)&&g.length)note("已开通",g.map(b=>`${BK[b].name}${till(b)}。`).join("<br>"));else if(inc(j.kept))note("不需要使用","您的账户已经开通，而且有效期更长。");else say("这个码不能用于药考题铺。");return}
   await boot();const em=$("em").value.trim(),pw=$("pw").value;
-  if(f.dataset.m==="up"){const c=await auth.createUserWithEmailAndPassword(em,pw);user=c.user;try{await c.user.sendEmailVerification()}catch(x){}}
+  if(f.dataset.m==="up"){const c=await auth.createUserWithEmailAndPassword(em,pw);user=c.user}
   else{const c=await auth.signInWithEmailAndPassword(em,pw);user=c.user}
   await check();signed();
- }catch(x){say(f.dataset.m==="beta"&&x.status?(x.status===409?"这个账户已经用过该测试码。":x.status===410?"测试码已过期或名额已满。":"测试码无效。"):msg(x))}finally{b.disabled=false}});
+ }catch(x){say(f.dataset.m==="beta"&&x.status?(x.status===409?"这个账户已经用过这个码。":x.status===410?"这个码已过期或名额已满。":"这个码无效，请检查后重新输入。"):msg(x))}finally{b.disabled=false}});
+const CODE=`<form data-m="beta"><label for="bc">优惠码 / 测试码（没有可不填）</label><input id="bc" type="text" autocomplete="off" required><p class="err" role="alert"></p><button>使用</button></form>`;
 function account(){
  if(!user)return login();
- show(`<h2>我的账户</h2><p>${esc(user.email||"")}</p><p>${passErr?esc(passErr):Object.keys(BK).map(b=>`${BK[b].name}：${has(b)?till(b):"未购买"}`).join("<br>")}</p><div class="act">${passErr?"":Object.keys(BK).filter(b=>!has(b)).map(b=>`<button class="main" data-x="buy" data-b="${b}">购买${BK[b].short}</button>`).join("")}${!passErr&&!Object.keys(BK).some(has)?'<button class="main" data-x="buy" data-b="all">购买四科全套</button>':""}<button data-x="out">退出登录</button><button data-x="shut">关闭</button></div><form data-m="beta"><label for="bc">测试码（没有可不填）</label><input id="bc" type="text" autocomplete="off" required><p class="err" role="alert"></p><button>使用测试码</button></form>`)}
+ show(`<h2>我的账户</h2><p>${esc(user.email||"")}</p><p>${passErr?esc(passErr):Object.keys(BK).map(b=>`${BK[b].name}：${has(b)?till(b):"未购买"}`).join("<br>")}</p><div class="act">${passErr?"":Object.keys(BK).filter(b=>!has(b)).map(b=>`<button class="main" data-x="buy" data-b="${b}">购买${BK[b].short}</button>`).join("")}${!passErr&&!Object.keys(BK).some(has)?'<button class="main" data-x="buy" data-b="all">购买四科全套</button>':""}<button data-x="out">退出登录</button><button data-x="shut">关闭</button></div>${CODE}`)}
 
 // ---- 购买 ----
 async function buy(b){
@@ -339,9 +340,7 @@ async function buy(b){
  if(!has(b))await check();
  if(has(b))return note("已经开通",b==="all"?`${till(b)}，不需要重复购买。`:`${BK[b].name}${till(b)}，不需要重复购买。`);
  const own=b==="all"?Object.keys(BK).filter(has):[];
- if(!user.emailVerified){try{await user.reload();user=auth.currentUser}catch(e){}}
- if(!user.emailVerified)return show(`<h2>先验证邮箱</h2><p>请打开发到 ${esc(user.email)} 的验证邮件，点里面的链接，再回到这里。收不到时请看垃圾邮件。</p><p class="err" role="alert"></p><div class="act"><button class="main" data-x="buy" data-b="${b}">我已验证</button><button data-x="verify">重新发送</button><button data-x="shut">取消</button></div>`);
- show(`<h2>购买${IT(b).name}</h2><p>${b==="all"?"四科各 5 套模拟卷，共 2000 题":"5 套模拟卷，共 500 题"}。付款后使用 12 个月，一次付清，不自动续费。</p><p>${b==="all"?"一次开通药一、药二、法规和综合四科。":`只开通${BK[b].short}这一科。`}</p>${own.length?`<p><b>您已经开通了${own.map(k=>BK[k].short).join("、")}。全套仍按原价收取，不扣除已付的钱，也可以只买还没有的科目。</b></p>`:""}<p><strong>${b==="all"?"¥600":"¥200"}</strong>，最终金额和付款方式以付款页面为准。</p><label class="ck"><input type="checkbox" id="agree"><span>我了解这是在线练习内容，题目为自编，不是历年真题，也不保证通过考试。</span></label><p class="err" role="alert"></p><div class="act"><button class="main" data-x="pay" data-b="${b}">去付款</button><button data-x="shut">取消</button></div>`)}
+ show(`<h2>购买${IT(b).name}</h2><p>${b==="all"?"四科各 5 套模拟卷，共 2000 题":"5 套模拟卷，共 500 题"}。付款后使用 12 个月，一次付清，不自动续费。</p><p>${b==="all"?"一次开通药一、药二、法规和综合四科。":`只开通${BK[b].short}这一科。`}</p>${own.length?`<p><b>您已经开通了${own.map(k=>BK[k].short).join("、")}。全套仍按原价收取，不扣除已付的钱，也可以只买还没有的科目。</b></p>`:""}<p><strong>${b==="all"?"¥600":"¥200"}</strong>，最终金额和付款方式以付款页面为准。</p><label class="ck"><input type="checkbox" id="agree"><span>我了解这是在线练习内容，题目为自编，不是历年真题，也不保证通过考试。</span></label><p class="err" role="alert"></p><div class="act"><button class="main" data-x="pay" data-b="${b}">去付款</button><button data-x="shut">取消</button></div>${CODE}`)}
 async function pay(b){
  if(!$("agree").checked)return say("请先勾选上面的说明。");
  const k=b.dataset.b;b.disabled=true;say("正在打开付款页面…");
@@ -413,7 +412,6 @@ document.addEventListener("click",async e=>{
  else if(x==="google"){try{await boot();const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());user=c.user;await check();signed()}catch(z){say(msg(z))}}
  else if(x==="reset"){const m=$("em").value.trim();if(!m)return say("请先填写邮箱。");try{await boot();await auth.sendPasswordResetEmail(m);say("如果该邮箱已注册，重设密码的邮件已发出。")}catch(z){say(z&&z.code==="auth/user-not-found"?"如果该邮箱已注册，重设密码的邮件已发出。":msg(z))}}
  else if(x==="out"){await auth.signOut();user=null;passes={};cache={};shut();draw()}
- else if(x==="verify"){try{await user.sendEmailVerification();say("验证邮件已重新发送。")}catch(z){say(msg(z))}}
  else if(x==="buy"){try{if(!ready)show("<h2>请稍等</h2><p>正在连接登录服务。</p>");await boot();await buy(b.dataset.b)}catch(z){note("暂时无法登录",esc(msg(z)))}}
  else if(x==="pay")pay(b);
  else if(x==="bank"){bk=b.dataset.b;LS.set("yk-bank",bk);draw();const t=$("banks").querySelector("[aria-pressed=true]");if(t)t.focus({preventScroll:true})}
