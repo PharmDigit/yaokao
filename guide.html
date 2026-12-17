@@ -15,40 +15,41 @@ gtag('js', new Date());
 <meta name="description" content="药考题铺使用手册：怎样免费测试、注册、购买执业药师模拟卷、限时考试、查看成绩和解析、使用错题本、考试准备程度评分和进步曲线。">
 <link rel="canonical" href="https://www.yaokao.org/guide.html">
 <meta property="og:title" content="药考题铺使用手册"><meta property="og:url" content="https://www.yaokao.org/guide.html"><meta property="og:image" content="https://www.yaokao.org/share.png">
+<link rel="stylesheet" href="app.css?v=a239ac7b">
 <style>
-:root{color-scheme:light;--bg:light-dark(#fff,#16140f);--ink:light-dark(#1a1712,#f6f0e2);--mut:light-dark(#5f584b,#b9b09c);--line:light-dark(#ddd6c6,#3c372c);--sun:light-dark(#ffcb2e,#4b3900);--card:light-dark(#fff,#211e17);--red:light-dark(#c92a1e,#ff7a6b);--onred:light-dark(#fff,#22100d);--foil:light-dark(#d3d6d8,#4a4d50);--ok:light-dark(#0b6b50,#63d3ad)}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
-h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,50px);line-height:1.15;font-weight:800}h2{font-size:clamp(25px,3.2vw,32px);line-height:1.25;font-weight:800;margin-bottom:12px}
-a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-header{background:linear-gradient(#ffd84f,#ffc21f);padding:14px max(5vw,16px) 34px}.in{max-width:980px;margin:auto}main{width:min(980px,100% - max(10vw,32px));margin:auto}
-nav{display:flex;align-items:center;gap:20px;margin-bottom:30px}nav b{font-size:21px;margin-right:auto}nav a{padding:10px 0}
-header p{margin-top:10px;max-width:34em}
-main{padding:10px 0 50px}.toc{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.toc a{display:block;padding:8px 16px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none}.toc a:hover{background:var(--ink);color:#fff}
+body{font-size:17px;line-height:1.75}main{font-size:17px}h2{font-size:clamp(25px,3.2vw,32px);margin-bottom:12px}
+main{max-width:1160px;width:min(1160px,100% - max(10vw,32px));margin:auto;padding:10px 0 50px}.toc{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.toc a{display:block;background:#ffd34a;padding:8px 16px;border:1.5px solid var(--ink);border-radius:8px;text-decoration:none}.toc a:hover{background:var(--ink);color:#fff}
 section{padding:38px 0;border-top:1.5px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px 56px;align-items:start}main>section:first-of-type{border-top:0}.solo,#plan,#help{display:block}.solo>div{max-width:654px}
 section p{margin:12px 0}ol{margin:10px 0;padding-left:1.4em}li{margin:6px 0}.toc li{margin:0}
 figure{margin:0}img{display:block;width:100%;height:auto;border-radius:18px;border:1.5px solid var(--line)}figcaption{color:var(--mut);font-size:14px;margin-top:8px;text-align:center}
 .note{background:#fff1c4;border-radius:8px;padding:12px 16px}dt{font-weight:800;margin-top:12px}dd{margin:0}
 table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--mut);font-weight:400;font-size:14px;border:0}td:first-child,th{white-space:nowrap}
-.plan li{padding:8px 0}.plan b{display:block}details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:12px 0}details p{margin:0 0 14px;color:var(--mut);max-width:44em}
+.steps li{padding:8px 0}.steps b{display:block}details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:700;padding:12px 0}details p{margin:0 0 14px;color:var(--mut);max-width:44em}
 .go{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border-radius:8px;padding:11px 22px;margin-top:20px}
-footer{border-top:1.5px solid var(--line);color:var(--mut);font-size:14px;padding:22px max(5vw,16px)}
 @media(max-width:720px){section{display:block}figure{max-width:270px;margin:22px auto 0}}
 @media print{nav,.toc,.go{display:none}section{break-inside:avoid}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="in"><nav><b>药考题铺</b><a href="/">返回首页</a></nav><h1>使用手册</h1><p>从免费测试到错题重练，每一步怎么做，都写在这里。</p><ul class="toc"><li><a href="#free">先免费试用</a></li><li><a href="#account">注册和登录</a></li><li><a href="#buy">购买和开通</a></li><li><a href="#practice">做模拟卷</a></li><li><a href="#result">看成绩和解析</a></li><li><a href="#ready">考试准备程度评分</a></li><li><a href="#chart">进步曲线</a></li><li><a href="#book">错题本</a></li><li><a href="#plan">建议的复习顺序</a></li><li><a href="#help">使用中的问题</a></li></ul></div></header>
+<header class="band hero head"><svg class="art a1" viewBox="0 0 1440 1000" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+<defs><linearGradient id="gr" x2="0" y2="1"><stop stop-color="#f0604f"/><stop offset="1" stop-color="#b92419"/></linearGradient><linearGradient id="gw" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ecdcb4"/></linearGradient><linearGradient id="gt" x2="0" y2="1"><stop stop-color="#23967a"/><stop offset="1" stop-color="#0b5e48"/></linearGradient>
+<g id="cap"><rect x="-96" y="-30" width="200" height="76" rx="38" fill="#b06a00" opacity=".25"/><path d="M0-38H-62a38 38 0 0 0 0 76H0z" fill="url(#gr)"/><path d="M0-38H62a38 38 0 0 1 0 76H0z" fill="url(#gw)"/><path d="M0-38V38" stroke="#8d1a11" stroke-width="3" opacity=".5"/><rect x="-66" y="-26" width="126" height="10" rx="5" fill="#fff" opacity=".6"/></g>
+<g id="tab"><ellipse cx="6" cy="14" rx="54" ry="50" fill="#b06a00" opacity=".25"/><circle r="50" cy="7" fill="#cdb98a"/><circle r="50" fill="url(#gw)"/><circle r="40" fill="none" stroke="#d9c698" stroke-width="3"/><path d="M-36 0H36" stroke="#c5af7c" stroke-width="5"/></g>
+<g id="cg"><rect x="-70" y="-22" width="148" height="58" rx="29" fill="#b06a00" opacity=".25"/><path d="M0-29H-45a29 29 0 0 0 0 58H0z" fill="url(#gt)"/><path d="M0-29H45a29 29 0 0 1 0 58H0z" fill="#ffe9a6"/><rect x="-48" y="-19" width="92" height="8" rx="4" fill="#fff" opacity=".55"/></g></defs>
+<circle cx="1120" cy="170" r="300" fill="#ffe27a" opacity=".75"/><circle cx="1120" cy="170" r="205" fill="#ffec9f" opacity=".8"/><path class="lo" d="M0 690Q330 560 720 700T1440 640V1000H0z" fill="#ff9d1f" opacity=".45"/><path class="lo" d="M0 850Q420 740 800 860T1440 800V1000H0z" fill="#f5821a" opacity=".4"/>
+<use href="#cap" transform="translate(1040 165) rotate(-28) scale(1.15)"/><use href="#tab" transform="translate(1235 135) rotate(22)"/><use class="lo" href="#cg" transform="translate(850 125) rotate(34)"/><use href="#tab" transform="translate(905 235) rotate(-30) scale(.55)"/><use href="#cg" transform="translate(1215 255) rotate(-14) scale(.8)"/>
+<g class="lo"><use href="#cap" transform="translate(18 470) rotate(62) scale(.8)"/><use href="#tab" transform="translate(1415 480) scale(.9) rotate(40)"/><use href="#cap" transform="translate(1240 830) rotate(18)"/><use href="#tab" transform="translate(1110 900) rotate(-20) scale(.7)"/><use href="#cg" transform="translate(30 880) rotate(-35)"/></g>
+</svg><div class="in"><nav aria-label="网站导航"><a class="brand" href="/">药考题铺</a><a href="/">首页</a><a href="yaoyi.html"><span class="l">药学专业知识（一）</span><span class="s">药一</span></a><a href="yaoer.html"><span class="l">药学专业知识（二）</span><span class="s">药二</span></a><a href="fagui.html"><span class="l">药事管理与法规</span><span class="s">法规</span></a><a href="zonghe.html"><span class="l">药学综合知识与技能</span><span class="s">综合</span></a><a href="guide.html" aria-current=page>使用手册</a><a id="acct" href="account.html">登录</a></nav><h1>使用手册</h1><p>从免费测试到错题重练，每一步怎么做，都写在这里。</p><ul class="toc"><li><a href="#free">先免费试用</a></li><li><a href="#account">注册和登录</a></li><li><a href="#buy">购买和开通</a></li><li><a href="#practice">做模拟卷</a></li><li><a href="#result">看成绩和解析</a></li><li><a href="#ready">考试准备程度评分</a></li><li><a href="#chart">进步曲线</a></li><li><a href="#book">错题本</a></li><li><a href="#plan">建议的复习顺序</a></li><li><a href="#help">使用中的问题</a></li></ul></div></header>
 <main><section id="free" class=""><div><h2>先免费试用</h2><p>不用注册，也不用付款。</p><ol>
-<li>打开首页，往下滑到“模拟卷”，点选科目：药一、药二、法规或综合。</li>
+<li>在网站上方的菜单里点科目，进入这一科的页面：药一、药二、法规或综合。</li>
 <li>在“免费测试卷”旁边点“限时测试”（25 题，25 分钟），或点“逐题练习”。</li>
 <li>做完后，页面下方会显示您的准备程度评分和进步曲线，答错的题会进入错题本。</li>
 <li>想了解付费模拟卷的题型，点第 1 套旁边的“试看 5 题”。</li></ol>
-<p>没有做过测试时，页面显示的是示例数据，不是您的成绩。</p></div><figure><img src="guide/subject.webp" width="600" height="1077" loading="lazy" alt="手机上的科目页面，显示四个科目按钮和免费测试卷"><figcaption>选科目，再开始免费测试</figcaption></figure></section><section id="account" class=""><div><h2>注册和登录</h2><ol><li>点首页上方的“登录”，再点“没有账户，去注册”。</li><li>填写 11 位手机号或邮箱，设置至少 6 位的密码，点“注册”。不需要验证码。</li></ol>
+<p>没有做过测试时，页面显示的是示例数据，不是您的成绩。</p></div><figure><img src="guide/subject.webp" width="600" height="1077" loading="lazy" alt="手机上的药二页面，显示菜单、购买按钮和免费测试卷"><figcaption>进入科目页面，开始免费测试</figcaption></figure></section><section id="account" class=""><div><h2>注册和登录</h2><ol><li>点网站上方的“登录”，打开登录页面，再点“没有账户，去注册”。</li><li>填写 11 位手机号或邮箱，设置至少 6 位的密码，点“注册”。不需要验证码。</li></ol>
 <p>已有 PharmDigit 账户，可以直接登录。也可以点“用 Google 登录”，前提是您的网络能使用 Google。</p>
-<p class="note"><b>请核对手机号并记好密码。</b>手机号账户忘记密码时，需要写信并提供付款记录才能找回。邮箱账户可以在登录窗口点“忘记密码”，用邮件重设。</p></div><figure><img src="guide/signup.webp" width="600" height="1077" loading="lazy" alt="注册账户窗口，有手机号或邮箱和密码两个输入框"><figcaption>用手机号或邮箱注册</figcaption></figure></section><section id="buy" class="solo"><div><h2>购买和开通</h2><ol><li>选好科目，点“购买全部 5 套，¥200”。四科一起买，点“四科全套，¥600”。</li><li>登录后阅读说明并勾选，点“去付款”。</li><li>在付款页面选择付款方式，支持微信支付和支付宝，实际可用的方式以付款页面为准。</li><li>付款后会回到本网站，通常几秒内开通。</li></ol>
+<p class="note"><b>请核对手机号并记好密码。</b>手机号账户忘记密码时，需要写信并提供付款记录才能找回。邮箱账户可以在登录页面点“忘记密码”，用邮件重设。</p></div><figure><img src="guide/signup.webp" width="600" height="1077" loading="lazy" alt="注册账户页面，有手机号或邮箱和密码两个输入框"><figcaption>用手机号或邮箱注册</figcaption></figure></section><section id="buy" class="solo"><div><h2>购买和开通</h2><ol><li>进入科目页面，点“购买全部 5 套，¥200”。四科一起买，点“四科全套，¥600”。</li><li>登录后阅读说明并勾选，点“去付款”。</li><li>在付款页面选择付款方式，支持微信支付和支付宝，实际可用的方式以付款页面为准。</li><li>付款后会回到本网站首页，通常几秒内开通，再点“去做题”。</li></ol>
 <p>有效期 12 个月，一次付清，不自动续费。换手机或电脑时，用同一个账户登录就能继续使用题库。</p>
-<p><b>有优惠码或测试码：</b>登录后，在购买窗口或“我的账户”里填写，点“使用”。</p>
+<p><b>有优惠码或测试码：</b>登录后，在“我的账户”页面或购买窗口里填写，点“使用”。</p>
 <p class="note"><b>付款后没有开通，请不要重复付款。</b>先等几分钟再刷新页面，仍未开通就写信给我们。</p></div></section><section id="practice" class=""><div><h2>做模拟卷</h2><dl><dt>限时考试</dt><dd>100 题，90 分钟，中途不显示答案。交卷后看成绩和解析，成绩会计入进步曲线。时间到会自动交卷。</dd>
 <dt>逐题练习</dt><dd>不限时，每答一题马上看答案和解析。可以点“保存并退出”，下次点“继续”接着做。</dd>
 <dt>按章练习</dt><dd>在五套试卷下面选择章节，集中练这一章的题。</dd></dl>
@@ -57,9 +58,10 @@ footer{border-top:1.5px solid var(--line);color:var(--mut);font-size:14px;paddin
 <tr><td>模拟成绩</td><td>60</td><td>最近 3 次考试，越近占比越大。重做同一套打九折</td></tr><tr><td>章节掌握</td><td>20</td><td>一章正确率到 80% 得满分</td></tr><tr><td>错题掌握</td><td>10</td><td>已掌握的错题占全部错题的比例</td></tr><tr><td>完成套数</td><td>10</td><td>每做过一套得 2 分</td></tr></tbody></table>
 <p>评分下面有“建议下一步”，购买后可以直接点按钮去练最弱的一章。只做过免费测试时，显示的是“初步评分”，题量少，供参考。</p>
 <p class="note">评分用来安排复习，<b>不是正式考试的成绩预测，也不保证通过。</b></p></div><figure><img src="guide/ready.webp" width="600" height="1077" loading="lazy" alt="考试准备程度 57 分，列出四部分得分和建议"><figcaption>评分、得分明细和建议</figcaption></figure></section><section id="chart" class=""><div><h2>进步曲线</h2><p>每次限时考试的成绩都会连成曲线。60 分处有一条参考线。</p><p>实心点是第一次做这套卷，空心点是重做。重做时见过题目，分数可能偏高。</p><p>点“每次成绩”可以看日期、分数和用时。逐题练习不计入曲线。</p></div><figure><img src="guide/chart.webp" width="600" height="1077" loading="lazy" alt="进步曲线，三次成绩从 52 分升到 80 分"><figcaption>进步曲线</figcaption></figure></section><section id="book" class=""><div><h2>错题本</h2><ol><li>在试卷列表下面点“错题本”，括号里的数字是还没掌握的错题数。</li><li>先看哪几章错得最多，再选章节，或点“只看错 2 次以上”。</li><li>点开一道题，看自己选了什么、正确答案和解析。</li><li>点“重练”，把这些题再做一遍。</li></ol>
-<p>同一题连续答对 2 次，就算掌握并自动移出。自己有把握的，也可以点“已掌握，移出”。限时考试里没有作答的题也会收进来。</p></div><figure><img src="guide/book.webp" width="600" height="1077" loading="lazy" alt="错题本，显示错选的答案、正确答案和解析"><figcaption>红色是错选，绿色是正确答案</figcaption></figure></section><section id="plan"><h2>建议的复习顺序</h2><ol class="plan"><li><b>先测一次</b>做免费测试卷，了解大致水平。</li><li><b>做第 1 套</b>用限时考试，按正式考试的时间完成。</li><li><b>补薄弱章节</b>每天练约 20 题，先练正确率低于 60% 的章。</li><li><b>清错题</b>隔一两天重练错题本，直到连续答对 2 次。</li><li><b>做下一套</b>看分数和薄弱章节有没有变化，再重复第 3 步。</li></ol></section><section id="help"><h2>使用中的问题</h2>
+<p>同一题连续答对 2 次，就算掌握并自动移出。自己有把握的，也可以点“已掌握，移出”。限时考试里没有作答的题也会收进来。</p></div><figure><img src="guide/book.webp" width="600" height="1077" loading="lazy" alt="错题本，显示错选的答案、正确答案和解析"><figcaption>红色是错选，绿色是正确答案</figcaption></figure></section><section id="plan"><h2>建议的复习顺序</h2><ol class="steps"><li><b>先测一次</b>做免费测试卷，了解大致水平。</li><li><b>做第 1 套</b>用限时考试，按正式考试的时间完成。</li><li><b>补薄弱章节</b>每天练约 20 题，先练正确率低于 60% 的章。</li><li><b>清错题</b>隔一两天重练错题本，直到连续答对 2 次。</li><li><b>做下一套</b>看分数和薄弱章节有没有变化，再重复第 3 步。</li></ol></section><section id="help"><h2>使用中的问题</h2>
 <details><summary>换了手机，成绩和错题还在吗？</summary><p>购买的题库跟随账户，登录后就能用。成绩、错题和做题记录目前保存在当前浏览器里，换设备或清除浏览器数据后不会保留。</p></details>
 <details><summary>页面打不开，或登录不了</summary><p>先检查网络，再刷新页面或换一个浏览器。仍然不行，请写信告诉我们您用的手机或电脑、浏览器和看到的提示。</p></details>
-<details><summary>题目有错，或需要退款</summary><p>请写信到 support@pharmdigit.com。题目有错，请附上科目和题干。付款问题，请附上注册用的手机号或邮箱、付款时间和付款方式。<b>不要在邮件里写密码。</b></p></details></section><a class="go" href="/#mock">开始免费测试</a></main>
-<footer><div class="in">截图中的成绩为演示数据。药考题铺由 PharmDigit 制作，是独立练习网站，题目为自编，不是历年真题，也不保证通过考试。联系邮箱：support@pharmdigit.com</div></footer>
+<details><summary>题目有错，或需要退款</summary><p>请写信到 support@pharmdigit.com。题目有错，请附上科目和题干。付款问题，请附上注册用的手机号或邮箱、付款时间和付款方式。<b>不要在邮件里写密码。</b></p></details></section><a class="go" href="/#mock">选一科开始</a></main>
+<footer class="band"><div class="in">截图中的成绩为演示数据。药考题铺由 PharmDigit 制作，是独立练习网站，题目为自编，不是历年真题，也不保证通过考试。联系邮箱：support@pharmdigit.com</div></footer>
+<script>try{if(localStorage.getItem("yk-seen"))document.getElementById("acct").textContent="我的账户"}catch(e){}</script>
 </body></html>
