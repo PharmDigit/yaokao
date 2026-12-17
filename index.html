@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>药考题铺</title>
-<meta name="claude:search" content="药考题铺：中国执业药师（药学类）练习题网站。免费做四科样题，购买药学专业知识（二）5 套模拟卷，限时考试、查看成绩和解析、重练错题。黄色首屏，答题卡画成一板可按破的药片。执业药师题库, pharmacist exam question bank storefront.">
+<meta name="claude:search" content="药考题铺：中国执业药师（药学类）练习题网站。免费做四科样题，分科购买四科模拟卷，每科 5 套，限时考试、查看成绩和解析、重练错题。黄色首屏，答题卡画成一板可按破的药片。执业药师题库, pharmacist exam question bank storefront.">
 <style>
 :root{color-scheme:light;--bg:light-dark(#fff,#16140f);--ink:light-dark(#1a1712,#f6f0e2);--mut:light-dark(#5f584b,#b9b09c);--line:light-dark(#ddd6c6,#3c372c);--sun:light-dark(#ffcb2e,#4b3900);--card:light-dark(#fff,#211e17);--red:light-dark(#c92a1e,#ff7a6b);--onred:light-dark(#fff,#22100d);--foil:light-dark(#d3d6d8,#4a4d50);--ok:light-dark(#0b6b50,#63d3ad)}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -19,7 +19,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </head>
 <body>
 <style>
-.hero{background:linear-gradient(#ffd84f,#ffc21f 60%,#ffb01c);padding-top:14px;position:relative;overflow:hidden}.hero .in{position:relative}
+.hero{background:linear-gradient(#ffd84f,#ffc21f 60%,#ffb01c);padding-top:14px;position:relative;overflow:hidden;overflow:clip}.hero .in{position:relative}
 .art{position:absolute;pointer-events:none}.a1{width:max(1440px,100%);height:100%;top:0;left:50%;transform:translateX(-50%)}
 @media(max-width:800px){.a1{width:432px;height:300px;top:62px;left:auto;right:-38px;transform:none;overflow:visible}.a1 .lo{display:none}}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-bottom:clamp(22px,3vw,40px)}
@@ -51,40 +51,43 @@ nav b{font-size:21px;margin-right:auto}nav a{padding:10px 0;text-decoration:none
 <g class="lo"><use href="#cap" transform="translate(18 470) rotate(62) scale(.8)"/><use href="#tab" transform="translate(1415 480) scale(.9) rotate(40)"/><use href="#cap" transform="translate(1240 830) rotate(18)"/><use href="#tab" transform="translate(1110 900) rotate(-20) scale(.7)"/><use href="#cg" transform="translate(30 880) rotate(-35)"/></g>
 </svg><div class="in">
 <nav><b>药考题铺</b><a href="#mock">模拟卷</a><a href="#subjects">样题</a><a href="#price">价格</a><a href="#faq">常见问题</a><button id="acct">登录</button></nav>
-<div class="top"><h1>执业药师练习题，<br>先做再买</h1><p>药二 25 道免费样题，另外三科各 5 道。做完马上看答案和解析，不用注册。</p></div>
+<div class="top"><h1>执业药师练习题，<br>先做再买</h1><p>四科各 25 道免费样题。做完马上看答案和解析，不用注册。</p></div>
 <div class="tabs" id="tabs"></div>
 <div class="desk"><section class="q" id="q" aria-live="polite"></section>
 <aside class="pack"><h3>答题卡</h3><div class="pills" id="pills"></div><dl><div><dt>已做</dt><dd id="sDone">0</dd></div><div><dt>正确率</dt><dd id="sRate">–</dd></div><div><dt>错题</dt><dd id="sWrong">0</dd></div></dl><button id="redo">只练错题</button><button id="reset">清空记录</button></aside></div>
 </div></header>
 
 <style>
-#papers{display:grid;gap:0;margin-top:20px}.paper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:18px 0;border-top:1.5px solid var(--line)}.paper h3{font-size:20px}.paper p,#mock .sub{color:var(--mut)}.paper .act{margin:0}
-#more{display:flex;flex-wrap:wrap;gap:10px;border-top:1.5px solid var(--line);padding-top:20px;align-items:center}#more select{width:auto;max-width:100%}#passline{margin-top:10px;font-weight:700}
+.mockh{margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}.mockh h2{margin-bottom:0}#mockBuy:empty{display:none}#papers{display:grid;gap:0;margin-top:20px}.paper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:18px 0;border-top:1.5px solid var(--line)}.paper h3{font-size:20px}.paper p,#mock .sub{color:var(--mut)}.paper .act{margin:0}
+#more{display:flex;flex-wrap:wrap;gap:10px;border-top:1.5px solid var(--line);padding-top:20px;align-items:center}#more select{width:auto;max-width:100%}#banks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}#banks [aria-pressed=true]{background:var(--ink);color:var(--bg)}#passline{margin-top:10px;font-weight:700}
 @media(max-width:640px){.paper{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="mock"><div class="in"><h2>药学专业知识（二）模拟卷，5 套 500 题</h2><p class="sub">每套 100 题，限时 90 分钟。交卷后看成绩、各章正确率和每题解析。</p><p id="passline"></p><div id="papers"></div><div id="more"></div></div></section>
+<section class="band" id="mock"><div class="in"><div id="banks"></div><div class="mockh"><h2 id="mockT">模拟卷，每科 5 套 500 题</h2><div id="mockBuy"></div></div><p class="sub">每套 100 题，限时 90 分钟。交卷后看成绩、各章正确率和每题解析。</p><p id="passline"></p><div id="papers"></div><div id="more"></div></div></section>
 
 <style>
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:8px 28px;align-items:center;padding:20px 0;border-top:1.5px solid var(--line)}.row h3{font-size:20px}.row p{color:var(--mut)}#list{margin-top:22px}
 @media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}.row button{justify-self:start}}
 </style>
-<section class="band" id="subjects"><div class="in"><h2>40 道免费样题，先试再决定</h2><div id="list"></div></div></section>
+<section class="band" id="subjects"><div class="in"><h2>100 道免费样题，先试再决定</h2><div id="list"></div></div></section>
 
 <style>
-#price{background:light-dark(#1a1712,#2b261b);color:#f8f2e4}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 14px}
+#price{background:light-dark(#1a1712,#2b261b);color:#f8f2e4}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:26px 0 14px}
 .plan{border:1.5px solid #f8f2e455;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:8px}.plan strong{font-size:46px;line-height:1.1}.plan p{flex:1}.plan button{border-color:#f8f2e4;margin-top:10px}
 .plan.hot{background:#ffcb2e;color:#1a1712;border-color:#ffcb2e}.plan.hot button{background:#b92419;border-color:#b92419;color:#fff;font-weight:700}
 #price :focus-visible{outline-color:#fff}
 @media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}}
-#price{position:relative;overflow:hidden}#price .in{position:relative}.a2{right:0;top:0;width:520px;height:190px;opacity:.9}
+#price{position:relative;overflow:hidden;overflow:clip}#price .in{position:relative}.a2{right:0;top:0;width:520px;height:190px;opacity:.9}
 #subjects{background:#fff6dc}#faq{background:linear-gradient(#fff,#fff6dc)}
 @media(max-width:760px){.a2{display:none}}
 </style>
 <section class="band" id="price"><svg class="art a2" viewBox="0 0 520 190" aria-hidden="true"><use href="#cap" transform="translate(400 70) rotate(-20) scale(.8)"/><use href="#cg" transform="translate(220 60) rotate(24) scale(.7)"/><use href="#tab" transform="translate(300 100) scale(.4)"/></svg><div class="in"><h2>一次付清，使用 12 个月</h2>
 <div class="plans">
-<div class="plan"><h3>免费样题</h3><strong>¥0</strong><p>药二 25 题，另外三科各 5 题，共 40 题，含全部解析，不用注册。</p><button data-go>开始做题</button></div>
-<div class="plan hot"><h3>药学专业知识（二）</h3><strong>¥200</strong><p>5 套模拟卷，共 500 题，可考试、按章练习和重练错题。付款后使用 12 个月。</p><button data-x="buy">购买药二</button></div>
-<div class="plan"><h3>四科全套</h3><strong>¥750</strong><p>其他三科的模拟卷正在准备，四科上齐后开售。</p><button disabled>准备中</button></div>
+<div class="plan"><h3>免费样题</h3><strong>¥0</strong><p>四科各 25 题，共 100 题，含全部解析，不用注册。</p><button data-go>开始做题</button></div>
+<div class="plan hot"><h3>药学专业知识（一）</h3><strong>¥200</strong><p>5 套模拟卷，共 500 题，可考试、按章练习和重练错题。付款后使用 12 个月。</p><button data-x="buy" data-b="y1">购买药一</button></div>
+<div class="plan hot"><h3>药学专业知识（二）</h3><strong>¥200</strong><p>5 套模拟卷，共 500 题，可考试、按章练习和重练错题。付款后使用 12 个月。</p><button data-x="buy" data-b="y2">购买药二</button></div>
+<div class="plan hot"><h3>药事管理与法规</h3><strong>¥200</strong><p>5 套模拟卷，共 500 题，可考试、按章练习和重练错题。付款后使用 12 个月。</p><button data-x="buy" data-b="fg">购买法规</button></div>
+<div class="plan hot"><h3>药学综合知识与技能</h3><strong>¥200</strong><p>5 套模拟卷，共 500 题，可考试、按章练习和重练错题。付款后使用 12 个月。</p><button data-x="buy" data-b="zh">购买综合</button></div>
+<div class="plan hot"><h3>四科全套</h3><strong>¥600</strong><p>四科共 20 套模拟卷、2000 题，比分科购买省 ¥200。付款后使用 12 个月。</p><button data-x="buy" data-b="all">购买全套</button></div>
 </div><p>支持微信支付和支付宝，实际可用的付款方式以付款页面为准。一次付清，不自动续费。</p></div></section>
 
 <style>
@@ -126,6 +129,26 @@ const Q=[
 ["y1-3","y1","单次静脉注射某药 100 mg，测得初始血药浓度 C₀ 为 5 mg/L，按单室模型计算表观分布容积为",["0.05 L","5 L","20 L","50 L","500 L"],[2],"V = X₀/C₀ = 100 mg ÷ 5 mg/L = 20 L。"],
 ["y1-4","y1","一般化学药品的生物等效性评价中，受试与参比制剂 AUC 几何均值比的 90% 置信区间通常应落在",["70.00%–143.00%","75.00%–133.00%","80.00%–125.00%","85.00%–115.00%","90.00%–111.00%"],[2],"常规标准为 80.00%–125.00%。窄治疗指数药物的要求更严格。"],
 ["y1-5","y1","属于药物第Ⅱ相生物转化（结合反应）的有",["与葡萄糖醛酸结合","与硫酸结合","羟基化","乙酰化","甲基化"],[0,1,3,4],"羟基化属于第Ⅰ相官能团化反应，其余四项都是第Ⅱ相结合反应。"],
+["y1-f01", "y1", "同一种药物制剂在不同厂家可能有不同名称，开具处方时应使用的名称是", ["代号", "通用名", "商品名", "俗名", "英文缩写"], [1], "通用名为法定名称，使用通用名可避免重复用药，例如多种复方感冒药都含对乙酰氨基酚。"],
+["y1-f02", "y1", "药品说明书标注“遮光”贮藏，其含义是", ["放入冰箱冷冻", "放在水中", "加热干燥", "放在通风处敞开", "用不透光的容器包装"], [4], "如棕色瓶或黑色包装材料包裹的透明容器。“避光”指避免日光直射，“密封”指防止风化、吸潮和挥发。"],
+["y1-f03", "y1", "人体细胞的直接供能物质是", ["葡萄糖", "尿素", "胆固醇", "三磷酸腺苷（ATP）", "脂肪"], [3], "葡萄糖、脂肪等氧化释放的能量需转移到 ATP 中，再供肌肉收缩、主动转运等使用。"],
+["y1-f04", "y1", "降低血糖的主要激素是", ["胰岛素", "生长激素", "胰高血糖素", "糖皮质激素", "肾上腺素"], [0], "胰岛素促进葡萄糖进入肌肉和脂肪细胞，并促进糖原合成。其余四种均可使血糖升高。"],
+["y1-f05", "y1", "青霉素对人体细胞毒性较低，主要因为人体细胞没有", ["细胞核", "线粒体", "细胞壁", "细胞膜", "核糖体"], [2], "青霉素抑制细菌肽聚糖合成。选择病原体特有的结构作为靶点，是提高抗菌药选择性的重要方法。"],
+["y1-f06", "y1", "药物在体内的过程包括吸收、分布、代谢和", ["氧化", "排泄", "溶解", "沉淀", "中和"], [1], "这四个过程合称 ADME。代谢和排泄使药物从体内消除。"],
+["y1-f07", "y1", "代谢药物的主要器官是", ["骨骼", "脾脏", "皮肤", "肝脏", "肺"], [3], "肝脏富含细胞色素 P450 酶。肝功能不全时，主要经肝代谢的药物可能需要减量。"],
+["y1-f08", "y1", "某药半衰期为 4 h，静脉注射后初始血药浓度为 16 mg/L，12 h 后的血药浓度约为", ["4 mg/L", "8 mg/L", "5.3 mg/L", "1 mg/L", "2 mg/L"], [4], "12 h 为 3 个半衰期，16 → 8 → 4 → 2 mg/L。一级消除每经过一个半衰期，浓度下降一半。"],
+["y1-f09", "y1", "口服药物在进入体循环之前，部分被肠壁和肝脏代谢的现象称为", ["再分布", "蓄积", "首过效应", "肠-肝循环", "后遗效应"], [2], "首过效应强的药物口服剂量通常远大于注射剂量，也可改用舌下、经皮等给药途径。"],
+["y1-f10", "y1", "既有亲和力又有内在活性的药物称为", ["受体激动药", "受体拮抗药", "酶抑制药", "前药", "抗酸药"], [0], "激动药与受体结合后产生效应，拮抗药与受体结合但不产生效应，并阻断激动药的作用。"],
+["y1-f11", "y1", "两药合用使疗效减弱的现象称为", ["协同作用", "依赖性", "首过效应", "拮抗作用", "相加作用"], [3], "有害的拮抗应避免，但也可用于解毒，如纳洛酮对抗吗啡。"],
+["y1-f12", "y1", "用药后出现皮疹、呼吸困难和血压下降，再次使用同一药物时应", ["改为夜间使用", "禁止使用", "减半使用", "与食物同服", "加倍使用"], [1], "这些表现提示严重过敏反应。应在病历中标明，并避免使用有交叉过敏的同类药物。"],
+["y1-f13", "y1", "阿司匹林的化学名称是", ["乙酰水杨酸", "水杨酰胺", "对乙酰氨基酚", "苯甲酸", "对氨基水杨酸"], [0], "阿司匹林由水杨酸的酚羟基乙酰化得到，可减轻水杨酸对胃肠道的刺激。"],
+["y1-f14", "y1", "青霉素类和头孢菌素类药物共同含有的基本结构是", ["苯二氮䓬环", "喹啉环", "咪唑环", "甾体环", "β-内酰胺环"], [4], "β-内酰胺环是抗菌活性的必需结构，被 β-内酰胺酶水解开环后失去活性。"],
+["y1-f15", "y1", "前药是指", ["已过期的药物", "只能注射的药物", "本身无活性或活性较低，在体内转化后发挥作用的药物", "未上市的药物", "疗效最早被发现的药物"], [2], "制成前药可改善吸收、稳定性、溶解性和靶向性，如依那普利和伐昔洛韦。"],
+["y1-f16", "y1", "属于 HMG-CoA 还原酶抑制剂的药物有", ["普伐他汀", "辛伐他汀", "非诺贝特", "阿托伐他汀", "瑞舒伐他汀"], [0, 1, 3, 4], "他汀类药物名称多以“他汀”为词干。非诺贝特属贝特类，通过激活 PPARα 降低甘油三酯。"],
+["y1-f17", "y1", "肠溶片不可嚼碎服用，主要原因是", ["破坏肠溶衣，使药物在胃中释放", "会改变药物名称", "会增加药片重量", "会使药物变成注射剂", "会产生二氧化碳"], [0], "肠溶衣可防止药物被胃酸破坏，或减少药物对胃的刺激，如奥美拉唑肠溶片。"],
+["y1-f18", "y1", "下列剂型中，属于口服固体制剂的有", ["胶囊剂", "散剂", "糖浆剂", "颗粒剂", "片剂"], [0, 1, 3, 4], "固体制剂稳定性较好、携带方便。糖浆剂属于口服液体制剂。"],
+["y1-f19", "y1", "注射剂与口服制剂相比，主要优点是", ["生产要求低", "可自行随意使用", "没有疼痛感", "起效快，适用于急救和不能口服的患者", "使用更安全"], [3], "注射剂直接进入组织或血液，对无菌和无热原要求高，发生不良反应时也较难逆转。"],
+["y1-f20", "y1", "使用栓剂前，若其因天气炎热变软，正确的处理是", ["放在阳光下晒", "加热融化后口服", "加水溶解后注射", "切成小块口服", "连同包装放入冷水或冰箱中稍冷却后再用"], [4], "脂肪性基质在体温附近融化。栓剂只供腔道使用，不可口服。"],
 ["y2-1","y2","对乙酰氨基酚过量中毒，首选的解毒药是",["氟马西尼","乙酰半胱氨酸","纳洛酮","维生素 K₁","亚甲蓝"],[1],"乙酰半胱氨酸可补充谷胱甘肽，使毒性代谢物 NAPQI 失活，应尽早使用。"],
 ["y2-2","y2","高血压患者服用依那普利后出现持续干咳，不能耐受，宜换用",["卡托普利","贝那普利","缬沙坦","赖诺普利","福辛普利"],[2],"ACEI 抑制缓激肽降解而引起干咳，换另一种 ACEI 仍可能咳嗽。ARB 很少引起干咳，可以替换。"],
 ["y2-3","y2","患者需服用克拉霉素，下列他汀类药物中最应避免合用的是",["普伐他汀","瑞舒伐他汀","氟伐他汀","匹伐他汀","辛伐他汀"],[4],"辛伐他汀主要经 CYP3A4 代谢，克拉霉素是其强抑制剂，合用明显增加肌病和横纹肌溶解风险。"],
@@ -156,11 +179,51 @@ const Q=[
 ["fg-3","fg","急诊处方的用量一般不得超过",["1 日","3 日","5 日","7 日","15 日"],[1],"《处方管理办法》规定，普通处方一般不超过 7 日用量，急诊处方一般不超过 3 日用量。"],
 ["fg-4","fg","医疗机构第二类精神药品处方的保存期限为",["1 年","2 年","3 年","5 年","药品有效期满后 1 年"],[1],"普通、急诊、儿科处方保存 1 年；医疗用毒性药品和第二类精神药品处方 2 年；麻醉药品和第一类精神药品处方 3 年。"],
 ["fg-5","fg","依据《药品管理法》，属于假药的情形有",["所含成份与国家药品标准规定的成份不符","以非药品冒充药品","超过有效期的药品","变质的药品","标明的适应症超出规定范围"],[0,1,3,4],"超过有效期的药品按劣药论处，其余四项均为法律规定的假药情形。"],
+["fg-f01", "fg", "执业药师取得职业资格证书后，未经注册", ["可出借证书", "可以先执业后补注册", "可在多家药店执业", "不得以执业药师身份执业", "可自行以执业药师身份审方"], [3], "注册后领取执业药师注册证，并按注册的类别、范围和单位执业。"],
+["fg-f02", "fg", "“看得起病、用得上药”目标下，应优先配备使用基本药物的机构是", ["化妆品专卖店", "体检用品公司", "公立医疗卫生机构", "保健品商店", "药品广告公司"], [2], "基本药物满足防治疾病的基本用药需求，鼓励其他医疗机构配备使用。"],
+["fg-f03", "fg", "我国主管全国药品监督管理工作的部门是", ["国务院商务主管部门", "国务院药品监督管理部门", "国家统计局", "国务院教育部门", "中国药学会"], [1], "依据《药品管理法》第八条，国务院有关部门在各自职责范围内负责与药品有关的监督管理工作。"],
+["fg-f04", "fg", "下列规范性文件中，效力最高的是", ["《药品管理法》", "《处方管理办法》", "《药品管理法实施条例》", "某省药品管理条例", "《药品注册管理办法》"], [0], "《药品管理法》为法律。实施条例为行政法规，两个“办法”为部门规章，省级条例为地方性法规。"],
+["fg-f05", "fg", "批准药品上市并颁发药品注册证书的部门是", ["国家药典委员会", "县级市场监督管理部门", "国家医疗保障局", "省级卫生健康部门", "国务院药品监督管理部门"], [4], "依据《药品管理法》第二十四条，未实施审批管理的中药材和中药饮片除外。"],
+["fg-f06", "fg", "药品召回的责任主体是", ["医保经办机构", "广告经营者", "购药患者", "药品上市许可持有人", "物流司机"], [3], "依据《药品召回管理办法》，经营企业和使用单位应协助、配合召回。"],
+["fg-f07", "fg", "药品批准文号“国药准字 Z20250008”中，字母 Z 表示该药为", ["中药", "保健食品", "生物制品", "化学药", "进口药"], [0], "H 为化学药，S 为生物制品。保健食品不使用“国药准字”。"],
+["fg-f08", "fg", "依据 GSP，合格药品区的色标为", ["黑色", "红色", "绿色", "蓝色", "黄色"], [2], "不合格药品区为红色，待确定药品区为黄色。"],
+["fg-f09", "fg", "在药店销售处方药时，必须做到", ["无需留存处方", "凭处方销售并经药师审核", "由顾客口述病情即可", "买一赠一", "开架自选"], [1], "处方保留不少于 5 年。未经药师审核，不得销售处方药。"],
+["fg-f10", "fg", "乙类非处方药专有标识的颜色是", ["黄色", "黑色", "蓝色", "红色", "绿色"], [4], "甲类为红色，乙类为绿色，乙类的安全性相对更高。"],
+["fg-f11", "fg", "依据《药品管理法》，可以在城乡集市贸易市场出售的是", ["抗生素", "中药材", "中成药", "麻醉药品", "疫苗"], [1], "依据《药品管理法》第六十条，国务院另有规定的除外。"],
+["fg-f12", "fg", "普通处方的印刷用纸颜色是", ["淡蓝色", "淡黄色", "淡红色", "白色", "淡绿色"], [3], "急诊处方为淡黄色，儿科处方为淡绿色，麻醉药品和第一类精神药品处方为淡红色。"],
+["fg-f13", "fg", "医疗机构配制的制剂", ["可在电视做广告", "可在网上销售", "不得在市场上销售", "可在药店销售", "可批发给个人"], [2], "制剂凭医师处方在本医疗机构使用，经批准可在指定医疗机构之间调剂。"],
+["fg-f14", "fg", "仅应用传统工艺配制的中药制剂品种，医疗机构配制前应", ["向省级药品监督管理部门备案", "取得广告批准文号", "完成 Ⅲ 期临床试验", "取得药品注册证书", "取得专利证书"], [0], "依据《中医药法》第三十二条，备案后即可配制，不需要取得制剂批准文号。"],
+["fg-f15", "fg", "下列药品中，属于麻醉药品的是", ["地西泮", "布洛芬", "艾司唑仑", "阿莫西林", "吗啡"], [4], "地西泮和艾司唑仑为第二类精神药品，布洛芬和阿莫西林不属于特殊管理药品。"],
+["fg-f16", "fg", "依据《药品管理法》，疫苗", ["不得在网络上销售", "可在药店开架销售", "可在集市销售", "可作赠品", "可由个人转卖"], [0], "依据《药品管理法》第六十一条，血液制品、麻醉药品、精神药品等也不得网络销售。"],
+["fg-f17", "fg", "药品广告在发布前", ["仅需企业负责人签字", "无需任何审查", "应经审查机关批准", "由药店审批", "可自行发布后补审"], [2], "依据《药品管理法》第八十九条，审查机关由广告主所在地省级人民政府确定。"],
+["fg-f18", "fg", "保健食品的标签、说明书应当声明", ["运动员慎用", "麻醉药品专用", "本品可治疗疾病", "凭医师处方销售", "本品不能代替药物"], [4], "依据《食品安全法》第七十八条，保健食品不得涉及疾病预防、治疗功能。"],
+["fg-f19", "fg", "以淀粉片冒充降压药销售，该淀粉片依法属于", ["保健食品", "假药", "医疗机构制剂", "合格药品", "劣药"], [1], "以非药品冒充药品或者以他种药品冒充此种药品，依据《药品管理法》第九十八条为假药。"],
+["fg-f20", "fg", "药品标签和说明书必须印有规定标志的药品有", ["外用药品", "普通口服处方药", "精神药品", "非处方药", "麻醉药品"], [0, 2, 3, 4], "依据《药品管理法》第四十九条，医疗用毒性药品和放射性药品也须印有规定标志。"],
 ["zh-1","zh","尚未开封的胰岛素注射液，适宜的保存条件是",["−20 ℃ 冷冻","2–8 ℃ 冷藏","室温避光","30 ℃ 以下即可","阳光下干燥处"],[1],"未开封胰岛素应在 2–8 ℃ 冷藏，不能冷冻。冻结过的胰岛素不能再使用。"],
 ["zh-2","zh","男性，身高 1.75 m，体重 70 kg，其体重指数（BMI）约为",["20.0 kg/m²","21.5 kg/m²","22.9 kg/m²","24.5 kg/m²","40.0 kg/m²"],[2],"BMI = 70 ÷ 1.75² = 22.9 kg/m²。中国成人正常范围为 18.5–23.9。"],
 ["zh-3","zh","男性，60 岁，72 kg，血肌酐 1.0 mg/dL。用 Cockcroft-Gault 公式估算，肌酐清除率为",["60 mL/min","68 mL/min","72 mL/min","80 mL/min","96 mL/min"],[3],"CrCl = (140 − 60) × 72 ÷ (72 × 1.0) = 80 mL/min。女性需要再乘以 0.85。"],
 ["zh-4","zh","关于口服阿仑膦酸钠片的用药指导，正确的是",["睡前服用，服后立即平卧","与牛奶同服以减少胃部刺激","与钙片同时服用","晨起空腹用一满杯白开水送服，30 分钟内不躺卧","嚼碎后服用"],[3],"空腹服用可保证吸收，足量饮水并保持上身直立可减少食管刺激。牛奶和钙剂会影响吸收。"],
-["zh-5","zh","糖尿病患者发生低血糖时，常见的早期表现有",["心悸","出汗","多饮多尿","饥饿感","手抖"],[0,1,3,4],"心悸、出汗、饥饿感和手抖是低血糖引起的交感神经兴奋表现。多饮多尿提示高血糖。"]
+["zh-5","zh","糖尿病患者发生低血糖时，常见的早期表现有",["心悸","出汗","多饮多尿","饥饿感","手抖"],[0,1,3,4],"心悸、出汗、饥饿感和手抖是低血糖引起的交感神经兴奋表现。多饮多尿提示高血糖。"],
+["zh-f01", "zh", "药师交代用药方法后，请患者复述一遍，主要目的是", ["确认患者已正确理解", "完成销售任务", "代替书面标签", "延长交谈时间", "考核患者记忆力"], [0], "复述可以及时发现误解。对老年人和使用特殊装置的患者尤其重要。"],
+["zh-f02", "zh", "用 95% 乙醇配制 75% 乙醇 1900 mL，需取 95% 乙醇", ["1425 mL", "1500 mL", "1600 mL", "1350 mL", "1750 mL"], [1], "按 C₁V₁ = C₂V₂ 计算，V₁ = 75% × 1900 ÷ 95% = 1500 mL，再加水稀释至 1900 mL。"],
+["zh-f03", "zh", "处方中剂量单位“IU”表示", ["毫克当量", "微克", "国际单位", "滴数", "毫升"], [2], "常用于胰岛素、维生素 D 等。为防止误读，中文处方宜写“单位”。"],
+["zh-f04", "zh", "处方中外文缩写“bid”表示", ["每晚 1 次", "每日 1 次", "每日 4 次", "每日 3 次", "每日 2 次"], [4], "qd 为每日 1 次，tid 为每日 3 次，qid 为每日 4 次，qn 为每晚 1 次。"],
+["zh-f05", "zh", "老年人使用降压药后起床头晕，较合适的建议是", ["自行停用所有降压药", "少量饮酒后卧床休息", "立即加服一次降压药", "起身放慢，并测量血压咨询医师", "洗热水澡促进血液循环"], [3], "突然站立时血压下降称为直立性低血压，可引起跌倒。应检查药物剂量和合并用药。"],
+["zh-f06", "zh", "妊娠期使用药物，最需要重视的致畸敏感期是", ["分娩时", "妊娠早期", "妊娠晚期", "哺乳后期", "产后 1 周"], [1], "胚胎器官主要在受精后 3–8 周形成。计划妊娠或可能妊娠时应主动告知医师和药师。"],
+["zh-f07", "zh", "驾驶员感冒后，应避免服用含哪种成分的药品后开车？", ["氯苯那敏", "维生素 C", "愈创甘油醚", "氨溴索", "对乙酰氨基酚"], [0], "氯苯那敏为第一代抗组胺药，可引起嗜睡和反应迟钝。"],
+["zh-f08", "zh", "糖化血红蛋白主要反映", ["近 2–3 天的平均血糖", "进餐后的最高血糖", "近 1 年的平均血糖", "近 2–3 个月的平均血糖", "近 1 周的空腹血糖"], [3], "红细胞寿命约 120 天，所以该指标反映较长时间的血糖水平。"],
+["zh-f09", "zh", "成人外周血白细胞计数的正常参考范围约为", ["（20–40）× 10⁹/L", "（125–350）× 10⁹/L", "（0.5–1.5）× 10⁹/L", "（10–20）× 10⁹/L", "（3.5–9.5）× 10⁹/L"], [4], "（125–350）× 10⁹/L 为血小板的参考范围。细菌感染时白细胞常升高。"],
+["zh-f10", "zh", "普通感冒出现鼻塞、流涕、低热，没有细菌感染证据时，不应使用的是", ["温开水", "解热药对症治疗", "抗菌药物", "生理盐水洗鼻", "充分休息"], [2], "普通感冒由病毒引起，抗菌药物无效，还会增加不良反应和耐药。"],
+["zh-f11", "zh", "小面积烫伤后，首先应当", ["用流动凉水冲洗", "涂抹牙膏或酱油", "用针挑破水疱", "用冰块长时间敷", "用棉被包裹保暖"], [0], "冲洗约 20 分钟可以降低皮肤温度，减轻损伤。面积大或伤及面部、手部者应就医。"],
+["zh-f12", "zh", "吸入含糖皮质激素的药物后，应当", ["平卧 1 小时", "用力咳嗽", "漱口并吐出漱口水", "立即进食", "饮浓茶"], [2], "漱口可减少药物在口咽部残留，降低声音嘶哑和念珠菌感染的风险。"],
+["zh-f13", "zh", "心绞痛发作时，硝酸甘油片的正确用法是", ["整片吞服", "溶于热水饮用", "站立时嚼碎吞服", "坐位舌下含服", "直肠给药"], [3], "吞服后首过效应明显，几乎无效。坐位可防止血压下降引起跌倒。"],
+["zh-f14", "zh", "依据中国标准，诊室高血压的诊断界值为", ["收缩压 ≥120 和（或）舒张压 ≥80 mmHg", "收缩压 ≥110 和（或）舒张压 ≥70 mmHg", "收缩压 ≥180 和（或）舒张压 ≥110 mmHg", "收缩压 ≥160 和（或）舒张压 ≥100 mmHg", "收缩压 ≥140 和（或）舒张压 ≥90 mmHg"], [4], "一般需要非同日 3 次测量均达到该标准才能诊断。"],
+["zh-f15", "zh", "发现家人突然口角歪斜、一侧手臂无力、说话不清，应立即", ["服用一片降压药后观察", "拨打 120，并记录发病时间", "平卧休息，次日再到门诊", "服用安宫牛黄丸后观察", "喂温水，观察能否恢复"], [1], "这是脑卒中的典型表现。越早到达有条件的医院，溶栓和取栓机会越大。"],
+["zh-f16", "zh", "患者的血尿酸升高，日常饮食中最应限制的是", ["黄瓜和冬瓜", "啤酒和动物内脏", "米饭和面条", "鸡蛋和牛奶", "苹果和梨"], [1], "还应限制贝类海鲜和含糖饮料，适量多饮水，控制体重。"],
+["zh-f17", "zh", "口服铁剂期间大便变黑，一般是因为", ["对铁剂过敏的表现", "药品变质的表现", "药物引起上消化道出血", "药物引起胆汁分泌减少", "铁与硫化氢生成黑色硫化铁"], [4], "属正常现象，不需停药。若同时有头晕、心悸、柏油样便，应就医排除出血。"],
+["zh-f18", "zh", "可降低宫颈癌发生风险的疫苗是", ["流感疫苗", "麻疹疫苗", "狂犬病疫苗", "人乳头瘤病毒疫苗", "卡介苗"], [3], "接种疫苗后仍应定期进行宫颈癌筛查。"],
+["zh-f19", "zh", "阿片类药物过量引起呼吸抑制，特效解毒药是", ["纳洛酮", "亚甲蓝", "去铁胺", "维生素 K₁", "阿托品"], [0], "纳洛酮作用时间较短，用药后仍应继续观察，防止呼吸抑制再次出现。"],
+["zh-f20", "zh", "慢性便秘患者的生活指导包括", ["多吃富含纤维的食物", "每天使用刺激性泻药", "适当运动", "足量饮水", "养成定时排便习惯"], [0, 2, 3, 4], "长期依赖刺激性泻药可引起电解质紊乱和结肠功能损害。"]
 ];
 const $=i=>document.getElementById(i),L="ABCDE",KEY="yaokao-v1";
 let A={};try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -202,18 +265,26 @@ open("y2");
 const CFG={
  firebase:{apiKey:"AIzaSyDbqnz-OwFXyXcJpifxLY6P8suqNh89H88",authDomain:"pharmdosage.firebaseapp.com",projectId:"pharmdosage",storageBucket:"pharmdosage.firebasestorage.app",messagingSenderId:"757895102147",appId:"1:757895102147:web:89644464374dc63540ec76",measurementId:"G-3LTEMFVEQC"},
  sdk:"10.12.2",appName:"yaokao",
- price:"price_1Umx7PRpvhB9DoxSLLLMdD5P", // 药学专业知识（二），12 个月
  checkout:"https://createcheckoutsession-py7rz4z5bq-uc.a.run.app",
  bank:"https://us-central1-pharmdosage.cloudfunctions.net/yaokaoBank",
  beta:"https://us-central1-pharmdosage.cloudfunctions.net/redeemBetaCode",
  papers:5,minutes:90};
-const CH=["精神与中枢神经系统用药","解热、镇痛、抗炎、抗风湿及抗痛风药","呼吸系统用药","消化系统用药","心血管系统用药","血液系统用药","泌尿系统用药","内分泌系统用药","抗感染药","抗肿瘤药","水、电解质、酸碱平衡与营养用药","眼科、耳鼻咽喉科及口腔科用药","皮肤用药及抗过敏用药"];
+// 每科一个价格，分别购买、分别开通
+const BK={
+ y1:{name:"药学专业知识（一）",short:"药一",price:"price_1UnPwbRpvhB9DoxSupNqMbQ4",ch:["药物与药品质量体系", "生命药学", "药物的体内过程", "药物对机体的作用", "药物毒性与用药安全", "药物的结构与作用", "口服制剂与临床应用", "注射剂与临床应用", "皮肤和黏膜给药途径制剂与临床应用"]},
+ y2:{name:"药学专业知识（二）",short:"药二",price:"price_1Umx7PRpvhB9DoxSLLLMdD5P",ch:["精神与中枢神经系统用药","解热、镇痛、抗炎、抗风湿及抗痛风药","呼吸系统用药","消化系统用药","心血管系统用药","血液系统用药","泌尿系统用药","内分泌系统用药","抗感染药","抗肿瘤药","水、电解质、酸碱平衡与营养用药","眼科、耳鼻咽喉科及口腔科用药","皮肤用药及抗过敏用药"]},
+ fg:{name:"药事管理与法规",short:"法规",price:"price_1UnR16RpvhB9DoxS6emhVYFH",ch:["执业药师与公众健康","药品管理法律和管理体系","药品研制和生产管理","药品经营管理","医疗机构药事管理","中药管理","特殊管理药品管理","药品信息、广告、价格与消费者权益保护","医疗器械、化妆品和特殊食品管理","药品安全法律责任"]},
+ zh:{name:"药学综合知识与技能",short:"综合",price:"price_1UnRDPRpvhB9DoxS0RpwXtvq",ch:["执业药师与药学服务","药品调剂和药品管理","用药安全","药物治疗管理与健康促进","常见病症的健康管理","呼吸系统常见疾病","心血管系统常见疾病","神经精神系统常见疾病","消化系统常见疾病","常见内分泌及代谢性疾病","常见泌尿系统疾病","常见血液系统疾病","肿瘤","常见骨关节疾病","常见病毒性疾病","妇科系统常见疾病","中毒解救"]}};
+// 四科全套：一次付款开通全部科目
+const ALL={name:"四科全套",short:"全套",price:"price_1UnRNvRpvhB9DoxSdglglBwd"},IT=b=>b==="all"?ALL:BK[b];
 const TY={A:"最佳选择题",B:"配伍选择题",C:"综合分析题",X:"多项选择题"},L="ABCDE";
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let auth=null,user=null,pass=null,passErr="",ready=null,cache={},run=null,tick=0,after=null;
+let auth=null,user=null,passes={},passErr="",ready=null,cache={},run=null,tick=0,after=null;
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const uk=k=>"yk-"+k+"-"+(user?user.uid:"");
-const till=()=>pass.planType==="developer"?"开发者权限，长期有效":`可使用到 ${day(pass.expiresAt)}`;
+let bk=LS.get("yk-bank","y2");if(!BK[bk])bk="y2";
+const uk=(k,b="y2")=>"yk-"+k+(b==="y2"?"":"-"+b)+"-"+(user?user.uid:"");
+const has=b=>b==="all"?Object.keys(BK).every(has):!!(passes[b]&&passes[b].access),sb=s=>s.b||"y2";
+const till=b=>b==="all"?"四科都已开通，到期时间见“我的账户”":passes[b].planType==="developer"?"开发者权限，长期有效":`可使用到 ${day(passes[b].expiresAt)}`;
 const day=t=>{const d=new Date(t);return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`};
 
 // ---- 弹窗 ----
@@ -234,7 +305,7 @@ function boot(){
  ready=(async()=>{
   for(const f of ["app","auth"])try{await load(`https://www.gstatic.com/firebasejs/${CFG.sdk}/firebase-${f}-compat.js`)}catch(e){await load(`https://cdn.jsdelivr.net/npm/firebase@${CFG.sdk}/firebase-${f}-compat.js`)}
   auth=firebase.initializeApp(CFG.firebase,CFG.appName).auth();auth.languageCode="zh-CN";
-  await new Promise(ok=>auth.onAuthStateChanged(async u=>{const ch=(u&&u.uid)!==(user&&user.uid);user=u;LS.set("yk-seen",u?1:null);if(ch){pass=null;cache={}}if(u)await check();draw();ok()}));
+  await new Promise(ok=>auth.onAuthStateChanged(async u=>{const ch=(u&&u.uid)!==(user&&user.uid);user=u;LS.set("yk-seen",u?1:null);if(ch){passes={};cache={}}if(u)await check();draw();ok()}));
  })().catch(e=>{ready=null;throw fail("无法加载登录服务，请检查网络后重试。")});
  return ready}
 async function post(url,body){
@@ -244,7 +315,7 @@ async function post(url,body){
  try{j=await r.json()}catch(e){}
  if(!r.ok)throw Object.assign(fail(j.error||"服务器暂时没有响应，请稍后再试。"),{status:r.status});
  return j}
-async function check(){try{pass=await post(CFG.bank,{});passErr=""}catch(e){pass=null;passErr=msg(e)}return !!(pass&&pass.access)}
+async function check(){try{const j=await post(CFG.bank,{});passes=j.passes||{y2:j};passErr=""}catch(e){passes={};passErr=msg(e)}}
 function login(mode="in"){
  const up=mode==="up";
  show(`<h2>${up?"注册账户":"登录"}</h2><p>${up?"注册后需要验证邮箱才能购买。":"已有 PharmDigit 账户可以直接登录。"}</p><form data-m="${mode}"><label for="em">邮箱</label><input id="em" type="email" autocomplete="email" required><label for="pw">密码</label><input id="pw" type="password" minlength="6" autocomplete="${up?"new-password":"current-password"}" required><p class="err" role="alert"></p><div class="act"><button class="main">${up?"注册":"登录"}</button><button type="button" data-x="google">用 Google 登录</button></div></form><button class="link" data-x="${up?"in":"up"}">${up?"已有账户，去登录":"没有账户，去注册"}</button>${up?"":'<button class="link" data-x="reset">忘记密码</button>'}<button class="link" data-x="shut">取消</button>`)}
@@ -252,7 +323,7 @@ async function signed(){const f=after;after=null;shut();draw();if(f)f()}
 dlg.addEventListener("submit",async e=>{
  const f=e.target;e.preventDefault();const b=f.querySelector("button");b.disabled=true;say("");
  try{
-  if(f.dataset.m==="beta"){await post(CFG.beta,{code:$("bc").value.trim()});await check();draw();if(pass&&pass.access)note("已开通",`${till()}。`);else say("这个测试码不包含药考题铺。");return}
+  if(f.dataset.m==="beta"){await post(CFG.beta,{code:$("bc").value.trim()});await check();draw();const g=Object.keys(BK).filter(has);if(g.length)note("已开通",g.map(b=>`${BK[b].name}${till(b)}。`).join("<br>"));else say("这个测试码不包含药考题铺。");return}
   await boot();const em=$("em").value.trim(),pw=$("pw").value;
   if(f.dataset.m==="up"){const c=await auth.createUserWithEmailAndPassword(em,pw);user=c.user;try{await c.user.sendEmailVerification()}catch(x){}}
   else{const c=await auth.signInWithEmailAndPassword(em,pw);user=c.user}
@@ -260,20 +331,21 @@ dlg.addEventListener("submit",async e=>{
  }catch(x){say(f.dataset.m==="beta"&&x.status?(x.status===409?"这个账户已经用过该测试码。":x.status===410?"测试码已过期或名额已满。":"测试码无效。"):msg(x))}finally{b.disabled=false}});
 function account(){
  if(!user)return login();
- show(`<h2>我的账户</h2><p>${esc(user.email||"")}</p><p>${pass&&pass.access?`药学专业知识（二）${till()}。`:passErr?esc(passErr):"还没有购买题库。"}</p><div class="act">${pass&&pass.access?"":'<button class="main" data-x="buy">购买药二</button>'}<button data-x="out">退出登录</button><button data-x="shut">关闭</button></div><form data-m="beta"><label for="bc">测试码（没有可不填）</label><input id="bc" type="text" autocomplete="off" required><p class="err" role="alert"></p><button>使用测试码</button></form>`)}
+ show(`<h2>我的账户</h2><p>${esc(user.email||"")}</p><p>${passErr?esc(passErr):Object.keys(BK).map(b=>`${BK[b].name}：${has(b)?till(b):"未购买"}`).join("<br>")}</p><div class="act">${passErr?"":Object.keys(BK).filter(b=>!has(b)).map(b=>`<button class="main" data-x="buy" data-b="${b}">购买${BK[b].short}</button>`).join("")}${!passErr&&!Object.keys(BK).some(has)?'<button class="main" data-x="buy" data-b="all">购买四科全套</button>':""}<button data-x="out">退出登录</button><button data-x="shut">关闭</button></div><form data-m="beta"><label for="bc">测试码（没有可不填）</label><input id="bc" type="text" autocomplete="off" required><p class="err" role="alert"></p><button>使用测试码</button></form>`)}
 
 // ---- 购买 ----
-async function buy(){
- if(!user){after=buy;return login()}
- if(!(pass&&pass.access))await check();
- if(pass&&pass.access)return note("已经开通",`药学专业知识（二）${till()}，不需要重复购买。`);
+async function buy(b){
+ if(!user){after=()=>buy(b);return login()}
+ if(!has(b))await check();
+ if(has(b))return note("已经开通",b==="all"?`${till(b)}，不需要重复购买。`:`${BK[b].name}${till(b)}，不需要重复购买。`);
+ const own=b==="all"?Object.keys(BK).filter(has):[];
  if(!user.emailVerified){try{await user.reload();user=auth.currentUser}catch(e){}}
- if(!user.emailVerified)return show(`<h2>先验证邮箱</h2><p>请打开发到 ${esc(user.email)} 的验证邮件，点里面的链接，再回到这里。收不到时请看垃圾邮件。</p><p class="err" role="alert"></p><div class="act"><button class="main" data-x="buy">我已验证</button><button data-x="verify">重新发送</button><button data-x="shut">取消</button></div>`);
- show(`<h2>购买药学专业知识（二）</h2><p>5 套模拟卷，共 500 题。付款后使用 12 个月，一次付清，不自动续费。</p><p><strong>¥200</strong>，最终金额和付款方式以付款页面为准。</p><label class="ck"><input type="checkbox" id="agree"><span>我了解这是在线练习内容，题目为自编，不是历年真题，也不保证通过考试。</span></label><p class="err" role="alert"></p><div class="act"><button class="main" data-x="pay">去付款</button><button data-x="shut">取消</button></div>`)}
+ if(!user.emailVerified)return show(`<h2>先验证邮箱</h2><p>请打开发到 ${esc(user.email)} 的验证邮件，点里面的链接，再回到这里。收不到时请看垃圾邮件。</p><p class="err" role="alert"></p><div class="act"><button class="main" data-x="buy" data-b="${b}">我已验证</button><button data-x="verify">重新发送</button><button data-x="shut">取消</button></div>`);
+ show(`<h2>购买${IT(b).name}</h2><p>${b==="all"?"四科各 5 套模拟卷，共 2000 题":"5 套模拟卷，共 500 题"}。付款后使用 12 个月，一次付清，不自动续费。</p><p>${b==="all"?"一次开通药一、药二、法规和综合四科。":`只开通${BK[b].short}这一科。`}</p>${own.length?`<p><b>您已经开通了${own.map(k=>BK[k].short).join("、")}。全套仍按原价收取，不扣除已付的钱，也可以只买还没有的科目。</b></p>`:""}<p><strong>${b==="all"?"¥600":"¥200"}</strong>，最终金额和付款方式以付款页面为准。</p><label class="ck"><input type="checkbox" id="agree"><span>我了解这是在线练习内容，题目为自编，不是历年真题，也不保证通过考试。</span></label><p class="err" role="alert"></p><div class="act"><button class="main" data-x="pay" data-b="${b}">去付款</button><button data-x="shut">取消</button></div>`)}
 async function pay(b){
  if(!$("agree").checked)return say("请先勾选上面的说明。");
- b.disabled=true;say("正在打开付款页面…");
- try{await user.getIdToken(true);const j=await post(CFG.checkout,{priceId:CFG.price});if(!j.url)throw fail("无法打开付款页面，请稍后再试。");location.assign(j.url)}
+ const k=b.dataset.b;b.disabled=true;say("正在打开付款页面…");
+ try{await user.getIdToken(true);const j=await post(CFG.checkout,{priceId:IT(k).price});if(!j.url)throw fail("无法打开付款页面，请稍后再试。");LS.set("yk-buying",k);location.assign(j.url)}
  catch(e){say(e.status?"无法打开付款页面，请稍后再试，或写信到 support@pharmdigit.com。":msg(e));b.disabled=false}}
 async function back(){
  const q=new URLSearchParams(location.search).get("yk_checkout");if(!q)return;
@@ -284,25 +356,29 @@ async function back(){
  if(!user){after=back2;return login()}back2()}
 async function back2(){
  show("<h2>正在确认付款</h2><p>通常只要几秒，请不要关闭页面。</p>");
- for(let i=0;i<15;i++){if(await check()){draw();return note("已开通",`药学专业知识（二）${till()}。现在就可以开始做题。`)}await new Promise(r=>setTimeout(r,2000))}
+ let b=LS.get("yk-buying","y2");if(!IT(b))b="y2";
+ for(let i=0;i<15;i++){await check();if(b==="all"?passes.all&&passes.all.access:has(b)){LS.set("yk-buying",null);if(b==="all"){draw();return note("已开通",`四科全部开通，可使用到 ${day(passes.all.expiresAt)}。现在就可以开始做题。`)}bk=b;LS.set("yk-bank",bk);draw();return note("已开通",`${BK[b].name}${till(b)}。现在就可以开始做题。`)}await new Promise(r=>setTimeout(r,2000))}
  draw();note("付款还在处理","请过几分钟刷新页面。如果仍未开通，请写信到 support@pharmdigit.com。不要重复付款。")}
 
 // ---- 首页 ----
 function draw(){
- const ok=!!(pass&&pass.access),H=LS.get(uk("hist"),{}),R=user&&LS.get(uk("run"),null),W=LS.get(uk("wrong"),[]);
+ const B=BK[bk],ok=has(bk),H=LS.get(uk("hist",bk),{}),R0=user&&LS.get(uk("run"),null),R=R0&&sb(R0.src)===bk?R0:null,W=LS.get(uk("wrong",bk),[]);
+ $("banks").innerHTML=Object.keys(BK).map(b=>`<button data-x="bank" data-b="${b}" aria-pressed="${b===bk}">${BK[b].name}${has(b)?"，已开通":""}</button>`).join("");
+ $("mockT").textContent=`${B.name}模拟卷，5 套 500 题`;
+ $("mockBuy").innerHTML=ok?"":`<button class="main" data-x="buy" data-b="${bk}">购买${B.short}全部 5 套，¥200</button>`;
  $("acct").textContent=user?"我的账户":"登录";
- $("passline").textContent=ok?`已开通，${till()}。`:user&&passErr?passErr:"";
- $("papers").innerHTML=Array.from({length:CFG.papers},(x,i)=>{const n=i+1,h=H[n],on=R&&R.src.p===n;return `<div class="paper"><div><h3>第 ${n} 套</h3><p>${h?`最近 ${h.last} 分，最高 ${h.best} 分`:"100 题，满分 100 分"}${on?"，有未完成的记录":""}</p></div><div class="act">${ok?(on?`<button class="main" data-x="resume">继续</button>`:"")+`<button ${on?"":'class="main"'} data-x="start" data-p="${n}" data-mode="exam">限时考试</button><button data-x="start" data-p="${n}" data-mode="drill">逐题练习</button>`:i?"":`<button class="main" data-x="buy">购买后使用，¥200</button>`}</div></div>`}).join("");
- $("more").innerHTML=ok?`<select id="chap" aria-label="选择章节">${CH.map((c,i)=>`<option value="${i+1}">第${i+1}章 ${c}</option>`).join("")}</select><button data-x="chap">按章练习</button><button data-x="wrong" ${W.length?"":"disabled"}>重练错题（${W.length}）</button>${R&&!R.src.p?'<button class="main" data-x="resume">继续上次练习</button>':""}`:`<p>已经购买？</p><button data-x="acct">${user?"查看账户":"登录"}</button>`}
+ $("passline").textContent=ok?`已开通，${till(bk)}。`:user&&passErr?passErr:"";
+ $("papers").innerHTML=Array.from({length:CFG.papers},(x,i)=>{const n=i+1,h=H[n],on=R&&R.src.p===n;return `<div class="paper"><div><h3>第 ${n} 套</h3><p>${h?`最近 ${h.last} 分，最高 ${h.best} 分`:"100 题，满分 100 分"}${on?"，有未完成的记录":""}</p></div><div class="act">${ok?(on?`<button class="main" data-x="resume">继续</button>`:"")+`<button ${on?"":'class="main"'} data-x="start" data-p="${n}" data-mode="exam">限时考试</button><button data-x="start" data-p="${n}" data-mode="drill">逐题练习</button>`:""}</div></div>`}).join("");
+ $("more").innerHTML=ok?`<select id="chap" aria-label="选择章节">${B.ch.map((c,i)=>`<option value="${i+1}">第${i+1}章 ${c}</option>`).join("")}</select><button data-x="chap">按章练习</button><button data-x="wrong" ${W.length?"":"disabled"}>重练错题（${W.length}）</button>${R&&!R.src.p?'<button class="main" data-x="resume">继续上次练习</button>':""}`:`<button data-x="buy" data-b="all">四科全套，¥600</button><p>已经购买？</p><button data-x="acct">${user?"查看账户":"登录"}</button>`}
 
 // ---- 做题 ----
-async function paper(n){return cache[n]||(cache[n]=(await post(CFG.bank,{paper:n})).questions)}
-const all=async()=>(await Promise.all(Array.from({length:CFG.papers},(x,i)=>paper(i+1)))).flat();
+async function paper(b,n){const k=b+n;return cache[k]||(cache[k]=(await post(CFG.bank,{bank:b,paper:n})).questions)}
+const all=async b=>(await Promise.all(Array.from({length:CFG.papers},(x,i)=>paper(b,i+1)))).flat();
 async function pick(src){
- if(src.p)return paper(src.p);
- const q=await all();if(src.c)return q.filter(x=>x.c===src.c);
+ const b=sb(src);if(src.p)return paper(b,src.p);
+ const q=await all(b);if(src.c)return q.filter(x=>x.c===src.c);
  const m=new Map(q.map(x=>[x.id,x]));return src.ids.map(i=>m.get(i)).filter(Boolean)}
-const title=s=>s.p?`药二第 ${s.p} 套`:s.c?`第${s.c}章 ${CH[s.c-1]}`:"错题重练";
+const title=s=>{const B=BK[sb(s)];return s.p?`${B.short}第 ${s.p} 套`:s.c?`${B.short}第${s.c}章 ${B.ch[s.c-1]}`:`${B.short}错题重练`};
 async function start(src,mode,old){
  show("<h2>正在打开题目</h2><p>请稍等。</p>");
  try{const qs=await pick(src);if(!qs.length)throw fail("没有可用的题目。");
@@ -314,7 +390,7 @@ function enter(){document.body.classList.add("testing");$("exam").hidden=false;s
 function leave(){clearInterval(tick);run=null;document.body.classList.remove("testing");$("exam").hidden=true;$("exam").innerHTML="";draw();$("mock").scrollIntoView()}
 function clock(){if(!run||run.done)return clearInterval(tick);const s=Math.max(0,Math.round((run.end-Date.now())/1000)),c=$("clock");if(c){c.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;c.classList.toggle("low",s<600)}if(!s){shut();finish()}}
 const right=q=>(run.ans[q.id]||[]).join()===q.a.join();
-function learn(qs){const w=new Set(LS.get(uk("wrong"),[]));qs.forEach(q=>right(q)?w.delete(q.id):w.add(q.id));LS.set(uk("wrong"),[...w])}
+function learn(qs){const k=uk("wrong",sb(run.src)),w=new Set(LS.get(k,[]));qs.forEach(q=>right(q)?w.delete(q.id):w.add(q.id));LS.set(k,[...w])}
 function paint(f){
  const q=run.qs[run.at],drill=run.mode==="drill",a=run.ans[q.id],open=run.done||(drill&&a),sel=(drill&&!a?run.tmp:a)||[],x=q.t==="X",n=run.qs.length,d=run.qs.filter(z=>run.ans[z.id]).length;
  $("exam").innerHTML=`<div class="bar"><b>${title(run.src)}</b>${run.end&&!run.done?'<span id="clock"></span>':""}<button data-x="${run.done?"result":run.end?"hand":"leave"}">${run.done?"返回成绩":run.end?"交卷":"保存并退出"}</button></div><div class="desk"><section class="q"><p class="meta">第 ${run.at+1} / ${n} 题　${TY[q.t]}${x?"，多选、少选、错选均不得分":""}</p>${q.k?`<p class="case">${esc(q.k)}</p>`:""}<p class="stem">${esc(q.s)}</p>${q.o.map((o,i)=>{const y=open&&q.a.includes(i),w=open&&!y&&sel.includes(i);return `<button class="opt ${y?"y":w?"n":""}" data-x="opt" data-i="${i}" aria-pressed="${sel.includes(i)}" ${open?"disabled":""}><b>${L[i]}</b><span>${esc(o)}</span>${y?"<i>正确</i>":w?"<i>误选</i>":""}</button>`}).join("")}${open?`<div class="exp"><b>${a?(right(q)?"答对了":"答错了"):"未作答"}，答案 ${q.a.map(i=>L[i]).join("")}</b><p>${esc(q.e)}</p></div>`:""}<div class="act">${drill&&!open?`<button class="main" data-x="ok" ${run.tmp.length?"":"disabled"}>提交答案</button>`:""}<button ${drill&&!open?"":'class="main"'} data-x="go" data-i="${run.at+1}" ${run.at===n-1?"disabled":""}>下一题</button><button data-x="go" data-i="${run.at-1}" ${run.at?"":"disabled"}>上一题</button>${drill&&!run.done&&d===n?'<button class="main" data-x="end">看成绩</button>':""}</div></section><aside class="pack"><h3>答题卡，已答 ${d} / ${n}</h3><div class="pills">${run.qs.map((z,i)=>{const t=run.ans[z.id],k=run.done||(drill&&t);return `<button class="pill ${t||k?"done":""} ${k&&!right(z)?"no":""}" data-x="go" data-i="${i}" aria-current="${i===run.at}" aria-label="第${i+1}题${k?(right(z)?"，答对":"，答错"):t?"，已答":""}">${i+1}</button>`}).join("")}</div></aside></div>`;
@@ -322,12 +398,12 @@ function paint(f){
 function finish(){
  clearInterval(tick);run.done=true;run.used=run.end?Math.min(CFG.minutes,Math.max(1,Math.round((Date.now()-(run.end-CFG.minutes*60000))/60000))):0;
  learn(run.qs);LS.set(uk("run"),null);
- if(run.mode==="exam"){const h=LS.get(uk("hist"),{}),s=run.qs.filter(right).length,o=h[run.src.p]||{best:0};h[run.src.p]={last:s,best:Math.max(s,o.best)};LS.set(uk("hist"),h)}
+ if(run.mode==="exam"){const k=uk("hist",sb(run.src)),h=LS.get(k,{}),s=run.qs.filter(right).length,o=h[run.src.p]||{best:0};h[run.src.p]={last:s,best:Math.max(s,o.best)};LS.set(k,h)}
  result()}
 function result(){
  const n=run.qs.length,s=run.qs.filter(right).length,un=run.qs.filter(q=>!run.ans[q.id]).length,g={};
  run.qs.forEach(q=>{const c=g[q.c]||(g[q.c]=[0,0]);c[1]++;if(right(q))c[0]++});const bad=run.qs.findIndex(q=>!right(q));
- $("exam").innerHTML=`<div class="res"><div><h2>${title(run.src)}</h2><p class="score">${run.mode==="exam"?s+" 分":Math.round(s/n*100)+"%"}</p><p>答对 ${s} 题，答错 ${n-s-un} 题，未答 ${un} 题${run.used?`，用时约 ${run.used} 分钟`:""}。</p><div class="act"><button class="main" data-x="go" data-i="${bad<0?0:bad}">${bad<0?"查看解析":"从第一道错题开始看"}</button><button data-x="leave">返回首页</button></div><h3 style="margin:28px 0 8px">各章正确率，从低到高</h3>${Object.entries(g).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([c,v])=>`<div class="cb"><span>${CH[c-1]}</span><i><u style="width:${v[0]/v[1]*100}%"></u></i><span>${v[0]} / ${v[1]}</span></div>`).join("")}</div></div>`;scrollTo(0,0)}
+ $("exam").innerHTML=`<div class="res"><div><h2>${title(run.src)}</h2><p class="score">${run.mode==="exam"?s+" 分":Math.round(s/n*100)+"%"}</p><p>答对 ${s} 题，答错 ${n-s-un} 题，未答 ${un} 题${run.used?`，用时约 ${run.used} 分钟`:""}。</p><div class="act"><button class="main" data-x="go" data-i="${bad<0?0:bad}">${bad<0?"查看解析":"从第一道错题开始看"}</button><button data-x="leave">返回首页</button></div><h3 style="margin:28px 0 8px">各章正确率，从低到高</h3>${Object.entries(g).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([c,v])=>`<div class="cb"><span>${BK[sb(run.src)].ch[c-1]}</span><i><u style="width:${v[0]/v[1]*100}%"></u></i><span>${v[0]} / ${v[1]}</span></div>`).join("")}</div></div>`;scrollTo(0,0)}
 
 // ---- 点击 ----
 document.addEventListener("click",async e=>{
@@ -336,15 +412,16 @@ document.addEventListener("click",async e=>{
  else if(x==="in"||x==="up")login(x);
  else if(x==="google"){try{await boot();const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());user=c.user;await check();signed()}catch(z){say(msg(z))}}
  else if(x==="reset"){const m=$("em").value.trim();if(!m)return say("请先填写邮箱。");try{await boot();await auth.sendPasswordResetEmail(m);say("如果该邮箱已注册，重设密码的邮件已发出。")}catch(z){say(z&&z.code==="auth/user-not-found"?"如果该邮箱已注册，重设密码的邮件已发出。":msg(z))}}
- else if(x==="out"){await auth.signOut();user=null;pass=null;cache={};shut();draw()}
+ else if(x==="out"){await auth.signOut();user=null;passes={};cache={};shut();draw()}
  else if(x==="verify"){try{await user.sendEmailVerification();say("验证邮件已重新发送。")}catch(z){say(msg(z))}}
- else if(x==="buy"){try{if(!ready)show("<h2>请稍等</h2><p>正在连接登录服务。</p>");await boot();await buy()}catch(z){note("暂时无法登录",esc(msg(z)))}}
+ else if(x==="buy"){try{if(!ready)show("<h2>请稍等</h2><p>正在连接登录服务。</p>");await boot();await buy(b.dataset.b)}catch(z){note("暂时无法登录",esc(msg(z)))}}
  else if(x==="pay")pay(b);
- else if(x==="start"){const p=+b.dataset.p,m=b.dataset.mode,o=LS.get(uk("run"),null);if(o)show(`<h2>有未完成的记录</h2><p>${title(o.src)}还没有做完。开始新的会清除这份记录。</p><div class="act"><button class="main" data-x="resume">继续上次的</button><button data-x="fresh" data-p="${p}" data-mode="${m}">开始新的</button><button data-x="shut">取消</button></div>`);else start({p},m)}
- else if(x==="fresh")start({p:+b.dataset.p},b.dataset.mode);
+ else if(x==="bank"){bk=b.dataset.b;LS.set("yk-bank",bk);draw();const t=$("banks").querySelector("[aria-pressed=true]");if(t)t.focus({preventScroll:true})}
+ else if(x==="start"){const p=+b.dataset.p,m=b.dataset.mode,o=LS.get(uk("run"),null);if(o)show(`<h2>有未完成的记录</h2><p>${title(o.src)}还没有做完。开始新的会清除这份记录。</p><div class="act"><button class="main" data-x="resume">继续上次的</button><button data-x="fresh" data-p="${p}" data-mode="${m}">开始新的</button><button data-x="shut">取消</button></div>`);else start({b:bk,p},m)}
+ else if(x==="fresh")start({b:bk,p:+b.dataset.p},b.dataset.mode);
  else if(x==="resume"){const o=LS.get(uk("run"),null);if(o)start(o.src,o.mode,o)}
- else if(x==="chap")start({c:+$("chap").value},"drill");
- else if(x==="wrong")start({ids:LS.get(uk("wrong"),[])},"drill");
+ else if(x==="chap")start({b:bk,c:+$("chap").value},"drill");
+ else if(x==="wrong")start({b:bk,ids:LS.get(uk("wrong",bk),[])},"drill");
  else if(x==="opt"){const q=run.qs[run.at],dr=run.mode==="drill";let v=(dr?run.tmp:run.ans[q.id])||[];v=q.t==="X"?(v.includes(i)?v.filter(z=>z!==i):[...v,i].sort()):[i];if(dr)run.tmp=v;else{if(v.length)run.ans[q.id]=v;else delete run.ans[q.id];keep()}paint(`[data-x=opt][data-i="${i}"]`)}
  else if(x==="ok"){const q=run.qs[run.at];run.ans[q.id]=run.tmp;run.tmp=[];learn([q]);keep();paint(run.at<run.qs.length-1?`.act [data-x=go]`:".act .main")}
  else if(x==="go"){run.at=i;run.tmp=[];if(!run.done)keep();paint();scrollTo(0,0)}
