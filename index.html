@@ -110,7 +110,7 @@ footer{border-top:1.5px solid var(--line);color:var(--mut);font-size:14px}
 <section class="band" id="faq"><div class="in"><h2>常见问题</h2><div>
 <details open><summary>题目是历年真题吗？</summary><p>不是。题目是自编的练习题，用来检查知识点掌握情况，不代表考试原题，也不承诺押题或通过。</p></details>
 <details><summary>付款后怎么使用？</summary><p>题库为在线内容，不寄送实物。付款成功后，用付款时的账户登录本网站即可使用，通常几秒内开通。</p></details>
-<details><summary>没有开通、付错款或需要退款怎么办？</summary><p>请用注册邮箱写信到 support@pharmdigit.com，说明付款时间和付款方式。</p></details>
+<details><summary>没有开通、付错款或需要退款怎么办？</summary><p>请写信到 support@pharmdigit.com，说明注册用的手机号或邮箱、付款时间和付款方式。</p></details>
 <details><summary>做题记录会保存吗？</summary><p>购买记录跟随账户。做题记录、成绩和错题保存在当前浏览器里，换设备或清除浏览器数据后不会保留。</p></details>
 <details><summary>有中药学类的题吗？</summary><p>目前只有药学类。药事管理与法规是两类考生的共同科目，中药学类考生也可以练。</p></details>
 <details><summary>题目有错怎么办？</summary><p>法规和用药信息会更新，请以现行法规、药品说明书和官方考试大纲为准。</p></details>
@@ -292,7 +292,7 @@ const BK={
 const ALL={name:"四科全套",short:"全套",price:"price_1UnRNvRpvhB9DoxSdglglBwd"},IT=b=>b==="all"?ALL:BK[b];
 const TY={A:"最佳选择题",B:"配伍选择题",C:"综合分析题",X:"多项选择题"},L="ABCDE";
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let auth=null,user=null,passes={},passErr="",ready=null,cache={},run=null,tick=0,after=null;
+let auth=null,user=null,devWait=false,passes={},passErr="",ready=null,cache={},run=null,tick=0,after=null;
 const LS={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v===null?d:v}catch(e){return d}},set(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let bk=LS.get("yk-bank","y2");if(!BK[bk])bk="y2";
 const uk=(k,b="y2")=>"yk-"+k+(b==="y2"?"":"-"+b)+"-"+(user?user.uid:"");
@@ -307,7 +307,11 @@ const shut=()=>{if(dlg.open)dlg.close()};
 dlg.addEventListener("close",()=>{if(dlg.dataset.keep!=="1")after=null;dlg.dataset.keep=""});
 const say=t=>{const e=dlg.querySelector(".err");if(e)e.textContent=t};
 const note=(h,p)=>show(`<h2>${h}</h2><p>${p}</p><div class="act"><button class="main" data-x="shut">知道了</button></div>`);
-const MSG={"auth/invalid-email":"邮箱格式不正确。","auth/email-already-in-use":"这个邮箱已注册，请直接登录。PharmDigit 各网站共用账户。","auth/weak-password":"密码至少需要 6 位。","auth/wrong-password":"邮箱或密码不正确。","auth/user-not-found":"邮箱或密码不正确。","auth/invalid-credential":"邮箱或密码不正确。","auth/invalid-login-credentials":"邮箱或密码不正确。","auth/too-many-requests":"尝试次数过多，请稍后再试。","auth/network-request-failed":"无法连接登录服务，请检查网络后重试。","auth/popup-closed-by-user":"登录窗口已关闭。","auth/popup-blocked":"浏览器拦截了登录窗口，请允许弹出窗口，或用邮箱登录。"};
+// 手机号账户：Firebase 按“手机号@phone.yaokao.org”保存，不发短信
+const PH="@phone.yaokao.org",tel=v=>{const t=v.normalize("NFKC").replace(/[\s()-]/g,"").replace(/^(\+|00)86/,"");return /^1[3-9]\d{9}$/.test(t)?t:""},
+ acct=()=>{const v=$("em").value.trim(),t=tel(v);if(t)return t+PH;if(v.includes("@"))return v;throw fail("请输入 11 位手机号，或完整的邮箱。")},
+ who=()=>{const m=user&&user.email||"";return m.endsWith(PH)?"手机号 "+m.slice(0,-PH.length):m};
+const MSG={"auth/invalid-email":"邮箱格式不正确。","auth/email-already-in-use":"这个手机号或邮箱已注册，请直接登录。PharmDigit 各网站共用账户。","auth/weak-password":"密码至少需要 6 位。","auth/wrong-password":"手机号、邮箱或密码不正确。","auth/user-not-found":"手机号、邮箱或密码不正确。","auth/invalid-credential":"手机号、邮箱或密码不正确。","auth/invalid-login-credentials":"手机号、邮箱或密码不正确。","auth/too-many-requests":"尝试次数过多，请稍后再试。","auth/network-request-failed":"无法连接登录服务，请检查网络后重试。","auth/popup-closed-by-user":"登录窗口已关闭。","auth/popup-blocked":"浏览器拦截了登录窗口，请允许弹出窗口，或用邮箱登录。"};
 const msg=e=>MSG[e&&e.code]||(e&&e.show)||"操作没有成功，请稍后再试。";
 const fail=t=>Object.assign(new Error(t),{show:t});
 
@@ -328,24 +332,24 @@ async function post(url,body){
  try{j=await r.json()}catch(e){}
  if(!r.ok)throw Object.assign(fail(j.error||"服务器暂时没有响应，请稍后再试。"),{status:r.status});
  return j}
-async function check(){try{const j=await post(CFG.bank,{});passes=j.passes||{y2:j};passErr=""}catch(e){passes={};passErr=msg(e)}}
+async function check(){try{const j=await post(CFG.bank,{});passes=j.passes||{y2:j};devWait=!!j.verifyDeveloper;passErr=""}catch(e){passes={};passErr=msg(e)}}
 function login(mode="in"){
  const up=mode==="up";
- show(`<h2>${up?"注册账户":"登录"}</h2><p>${up?"请核对邮箱是否正确，忘记密码时要用它找回。":"已有 PharmDigit 账户可以直接登录。"}</p><form data-m="${mode}"><label for="em">邮箱</label><input id="em" type="email" autocomplete="email" required><label for="pw">密码</label><input id="pw" type="password" minlength="6" autocomplete="${up?"new-password":"current-password"}" required><p class="err" role="alert"></p><div class="act"><button class="main">${up?"注册":"登录"}</button><button type="button" data-x="google">用 Google 登录</button></div></form><button class="link" data-x="${up?"in":"up"}">${up?"已有账户，去登录":"没有账户，去注册"}</button>${up?"":'<button class="link" data-x="reset">忘记密码</button>'}<button class="link" data-x="shut">取消</button>`)}
+ show(`<h2>${up?"注册账户":"登录"}</h2><p>${up?"用手机号或邮箱注册，不需要验证码。请核对号码并记好密码：手机号账户忘记密码时，要写信并提供付款记录才能找回。":"已有 PharmDigit 账户可以直接登录。"}</p><form data-m="${mode}"><label for="em">手机号或邮箱</label><input id="em" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required><label for="pw">密码</label><input id="pw" type="password" minlength="6" autocomplete="${up?"new-password":"current-password"}" required><p class="err" role="alert"></p><div class="act"><button class="main">${up?"注册":"登录"}</button><button type="button" data-x="google">用 Google 登录</button></div></form><button class="link" data-x="${up?"in":"up"}">${up?"已有账户，去登录":"没有账户，去注册"}</button>${up?"":'<button class="link" data-x="reset">忘记密码</button>'}<button class="link" data-x="shut">取消</button>`)}
 async function signed(){const f=after;after=null;shut();draw();if(f)f()}
 dlg.addEventListener("submit",async e=>{
  const f=e.target,say=t=>{f.querySelector(".err").textContent=t};e.preventDefault();const b=f.querySelector("button");b.disabled=true;say("");
  try{
-  if(f.dataset.m==="beta"){const j=await post(CFG.beta,{code:$("bc").value.trim()});await check();draw();const g=Object.keys(BK).filter(has),inc=a=>(a||[]).includes("yaokao");if(inc(j.granted)&&g.length)note("已开通",g.map(b=>`${BK[b].name}${till(b)}。`).join("<br>"));else if(inc(j.kept))note("不需要使用","您的账户已经开通，而且有效期更长。");else say("这个码不能用于药考题铺。");return}
-  await boot();const em=$("em").value.trim(),pw=$("pw").value;
+  if(f.dataset.m==="beta"){const j=await post(CFG.beta,{code:$("bc").value.trim(),app:"yaokao"});await check();draw();const g=Object.keys(BK).filter(has),inc=a=>(a||[]).includes("yaokao");if(inc(j.granted)&&g.length)note("已开通",g.map(b=>`${BK[b].name}${till(b)}。`).join("<br>"));else if(inc(j.kept))note("不需要使用","您的账户已经开通，而且有效期更长。");else say("这个码不能用于药考题铺。");return}
+  const em=acct(),pw=$("pw").value;await boot();
   if(f.dataset.m==="up"){const c=await auth.createUserWithEmailAndPassword(em,pw);user=c.user}
   else{const c=await auth.signInWithEmailAndPassword(em,pw);user=c.user}
   await check();signed();
- }catch(x){say(f.dataset.m==="beta"&&x.status?(x.status===409?"这个账户已经用过这个码。":x.status===410?"这个码已过期或名额已满。":"这个码无效，请检查后重新输入。"):msg(x))}finally{b.disabled=false}});
+ }catch(x){say(f.dataset.m==="beta"&&x.status?(x.status===409?`当前账户（${who()}）已经用过这个码。`:x.status===410?"这个码已过期或名额已满。":x.status===422?"这个码不能用于药考题铺。":x.status===404?"这个码无效，请检查后重新输入。":msg(x)):msg(x))}finally{b.disabled=false}});
 const CODE=`<form data-m="beta"><label for="bc">优惠码 / 测试码（没有可不填）</label><input id="bc" type="text" autocomplete="off" required><p class="err" role="alert"></p><button>使用</button></form>`;
 function account(){
  if(!user)return login();
- show(`<h2>我的账户</h2><p>${esc(user.email||"")}</p><p>${passErr?esc(passErr):Object.keys(BK).map(b=>`${BK[b].name}：${has(b)?till(b):"未购买"}`).join("<br>")}</p><div class="act">${passErr?"":Object.keys(BK).filter(b=>!has(b)).map(b=>`<button class="main" data-x="buy" data-b="${b}">购买${BK[b].short}</button>`).join("")}${!passErr&&!Object.keys(BK).some(has)?'<button class="main" data-x="buy" data-b="all">购买四科全套</button>':""}<button data-x="out">退出登录</button><button data-x="shut">关闭</button></div>${CODE}`)}
+ show(`<h2>我的账户</h2><p>${esc(who())}</p>${devWait?'<p><b>这是开发者账户，验证邮箱后可打开全部题目。</b></p><p class="err" role="alert"></p><div class="act"><button class="main" data-x="verify">发送验证邮件</button><button data-x="verified">我已验证</button></div>':""}<p>${passErr?esc(passErr):Object.keys(BK).map(b=>`${BK[b].name}：${has(b)?till(b):"未购买"}`).join("<br>")}</p><div class="act">${passErr?"":Object.keys(BK).filter(b=>!has(b)).map(b=>`<button class="main" data-x="buy" data-b="${b}">购买${BK[b].short}</button>`).join("")}${!passErr&&!Object.keys(BK).some(has)?'<button class="main" data-x="buy" data-b="all">购买四科全套</button>':""}<button data-x="out">退出登录</button><button data-x="shut">关闭</button></div>${CODE}`)}
 
 // ---- 购买 ----
 async function buy(b){
@@ -423,9 +427,11 @@ document.addEventListener("click",async e=>{
  if(x==="shut")shut();else if(x==="acct")openAcct();
  else if(x==="in"||x==="up")login(x);
  else if(x==="google"){try{await boot();const c=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());user=c.user;await check();signed()}catch(z){say(msg(z))}}
- else if(x==="reset"){const m=$("em").value.trim();if(!m)return say("请先填写邮箱。");try{await boot();await auth.sendPasswordResetEmail(m);say("如果该邮箱已注册，重设密码的邮件已发出。")}catch(z){say(z&&z.code==="auth/user-not-found"?"如果该邮箱已注册，重设密码的邮件已发出。":msg(z))}}
+ else if(x==="reset"){let m;try{m=acct();if(m.endsWith(PH))return say("手机号账户不能用邮件重设密码。请写信到 support@pharmdigit.com，并附上付款记录。");await boot();await auth.sendPasswordResetEmail(m);say("如果该邮箱已注册，重设密码的邮件已发出。")}catch(z){say(z&&z.code==="auth/user-not-found"?"如果该邮箱已注册，重设密码的邮件已发出。":msg(z))}}
  else if(x==="out"){await auth.signOut();user=null;passes={};cache={};shut();draw()}
  else if(x==="buy"){try{if(!ready)show("<h2>请稍等</h2><p>正在连接登录服务。</p>");await boot();await buy(b.dataset.b)}catch(z){note("暂时无法登录",esc(msg(z)))}}
+ else if(x==="verify"){try{await user.sendEmailVerification();say("验证邮件已发出，请点邮件里的链接，再回来点“我已验证”。收不到时请看垃圾邮件。")}catch(z){say(msg(z))}}
+ else if(x==="verified"){try{await user.reload();user=auth.currentUser;await user.getIdToken(true);await check();draw();if(devWait)say("邮箱还没有验证。");else account()}catch(z){say(msg(z))}}
  else if(x==="pay")pay(b);
  else if(x==="bank"){bk=b.dataset.b;LS.set("yk-bank",bk);draw();const t=$("banks").querySelector("[aria-pressed=true]");if(t)t.focus({preventScroll:true})}
  else if(x==="start"){const p=+b.dataset.p,m=b.dataset.mode,o=LS.get(uk("run"),null);if(o)show(`<h2>有未完成的记录</h2><p>${title(o.src)}还没有做完。开始新的会清除这份记录。</p><div class="act"><button class="main" data-x="resume">继续上次的</button><button data-x="fresh" data-p="${p}" data-mode="${m}">开始新的</button><button data-x="shut">取消</button></div>`);else start({b:bk,p},m)}
