@@ -221,7 +221,7 @@ function adopt(){
  if(!user)return;const an=(k,b)=>uk(k,b).slice(0,-user.uid.length),l=LS.get(an("log"),[]),o=LS.get(an("run"),null),now=Date.now();
  if(l.length){LS.set(uk("log"),[...LS.get(uk("log"),[]),...l]);LS.set(an("log"),null)}
  Object.keys(BK).forEach(b=>{const a=LS.get(an("wb",b),null);if(!a)return;const m=wb(b);Object.entries(a).forEach(([i,e])=>{if(!m[i]||e.u>m[i].u)m[i]={...e,u:now}});LS.set(uk("wb",b),m);LS.set(an("wb",b),null)});
- const ca=LS.get(an("card"),null);if(ca){const m=LS.get(uk("card"),{});Object.entries(ca).forEach(([i,e])=>{if(!m[i]||e.u>m[i].u)m[i]=e});LS.set(uk("card"),m);LS.set(an("card"),null)}
+ Object.keys(BK).forEach(b=>{const ca=LS.get(an("card",b),null);if(!ca)return;const m=LS.get(uk("card",b),{});Object.entries(ca).forEach(([i,e])=>{if(!m[i]||e.u>m[i].u)m[i]=e});LS.set(uk("card",b),m);LS.set(an("card",b),null)});
  ["plan","today","days"].forEach(k=>{const a=LS.get(an(k),null);if(a&&!LS.get(uk(k),null))LS.set(uk(k),a);LS.set(an(k),null)});
  if(o){if(!run&&!LS.get(uk("run"),null))LS.set(uk("run"),o);LS.set(an("run"),null)}}
 
@@ -229,7 +229,7 @@ function adopt(){
 function draw(){
  $("acct").textContent=user||pend?"我的账户":"登录";
  document.querySelectorAll("[data-st]").forEach(e=>{const b=e.dataset.st,p=prep(b);e.textContent=(has(b)?"已开通。":"")+(p?`准备程度 ${p.s} 分${p.trial?"（初步）":""}。`:"")});
- if(PAGE==="cards")deck();if(PAGE==="plan")planner();if($("today"))strip();
+ if($("deck")&&!run)deck();if(PAGE==="plan")planner();if($("today"))strip();
  if(!$("papers"))return;
  if(pend){$("passline").textContent="正在读取您的账户…";return}
  const B=BK[bk],ok=has(bk),H=LS.get(uk("hist",bk),{}),HL=logs(bk).forEach(e=>{if(!e.p)return;const o=H[e.p]||(H[e.p]={best:0,last:0,n:1});o.best=Math.max(o.best,e.s);if(o.n)o.last=e.s}),R0=LS.get(uk("run"),null),R=R0&&sb(R0.src)===bk&&(ok||R0.src.f||R0.src.ids)?R0:null,my=ok?null:new Set([...FREE(bk),...LOOK[bk]].map(q=>q.id)),W=wl(bk).filter(i=>ok||my.has(i));
@@ -335,33 +335,34 @@ function progress(b){
 <p class="say">${n===1?"已有第一次成绩。再考几次，就能看出变化趋势。":`最近一次比第一次${d>0?`高 ${d} 分`:d<0?`低 ${-d} 分`:"没有变化"}。`}${trial?"免费测试只有 25 题，成绩不等于模拟卷成绩。":avg>=80?"近期平均成绩较好，可以重点保持。":avg>=60?"近期平均已过 60 分，把薄弱章节补上会更稳。":"近期平均还没到 60 分，建议先补薄弱章节，再做下一套。"}${T.length>1&&T[0].p<T[T.length-1].p?`题型中，${TY[T[0].t]}正确率最低（${T[0].p}%），${TY[T[T.length-1].t]}最高（${T[T.length-1].p}%）。`:""}${last.un>=5?`最近一次有 ${last.un} 题没有作答，注意分配时间。`:""}</p>
 <details><summary>每次成绩（${n} 次）</summary><ul class="logs">${l.slice().reverse().map(e=>`<li><span>${new Date(e.t).getFullYear()}/${md(e.t)}</span><span>${pn(e)}</span><b>${e.s} 分</b><span>${e.used?`${e.used} 分钟`:""}</span></li>`).join("")}</ul></details>${O.length?`<p class="key">其他科目准备程度：${O.join("，")}。</p>`:""}<p class="key">${synced?"成绩已保存到您的账户，换设备登录也能看到。":"成绩保存在当前浏览器里。"}</p>`}
 
-// ---- 记忆卡（药二）----
+// ---- 记忆卡：CN 是各科的张数，没有的科目不显示 ----
 // 每张：l 记牢程度 0-5，d 下次复习日，f 第一次学的日子，u 更新时间
-const CN=100,dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
+const CN={"y2": 100},dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
 let D=null;
 // 选“记住了”以后的程度：新卡隔 3 天，刚才不会的隔 1 天，以后逐级拉长
 const up=o=>o?Math.min(5,o.l+1):2;
-const cs=()=>LS.get(uk("card"),{});
+const cs=(b=bk)=>LS.get(uk("card",b),{});
 // 今天还要做几张：到期的，加上当天的新卡名额
-function cardsLeft(){const c=cs(),v=Object.values(c),t=dn();return {due:v.filter(o=>o.d<=t).length,fresh:Math.max(0,Math.min(quota()-v.filter(o=>o.f===t).length,CN-v.length)),seen:v.length,firm:v.filter(o=>o.l>2).length}}
-function quota(){const p=LS.get(uk("plan"),null);if(!p||!p.b.includes("y2"))return 15;const left=p.e-dn(),v=Object.values(cs()).filter(o=>o.f<dn()).length;return left<1?15:Math.min(25,Math.max(5,Math.ceil((CN-v)/Math.max(1,left-14))))}
+function cardsLeft(b=bk){const c=cs(b),v=Object.values(c),t=dn();return {due:v.filter(o=>o.d<=t).length,fresh:Math.max(0,Math.min(quota(b)-v.filter(o=>o.f===t).length,CN[b]-v.length)),seen:v.length,firm:v.filter(o=>o.l>2).length}}
+function quota(b){const p=LS.get(uk("plan"),null);if(!p||!p.b.includes(b))return 15;const left=p.e-dn(),v=Object.values(cs(b)).filter(o=>o.f<dn()).length;return left<1?15:Math.min(25,Math.max(5,Math.ceil((CN[b]-v)/Math.max(1,left-14))))}
 function deal(extra=0){
- const c=cs(),t=dn(),ch=+$("cch").value,all=[...document.querySelectorAll(".cd")].map(e=>({id:e.dataset.id,c:+e.dataset.c,q:e.querySelector("summary").textContent,a:e.querySelector(".a").textContent,x:e.querySelector(".key").textContent})).filter(k=>!ch||k.c===ch),
+ const c=cs(),t=dn(),ch=+$("cch").value,all=JSON.parse($("cdata").textContent).map(([id,c,q,a,x])=>({id,c,q,a,x})).filter(k=>!ch||k.c===ch),
   due=all.filter(k=>c[k.id]&&c[k.id].d<=t).sort((x,y)=>c[x.id].d-c[y.id].d),fresh=all.filter(k=>!c[k.id]);
  if(!ch){const nth={};all.forEach(k=>k.n=nth[k.c]=(nth[k.c]||0)+1);fresh.sort((x,y)=>x.n-y.n||x.c-y.c)} // 各章轮流出新卡
- D={ch,total:0,key:uk("card"),q:[...due,...fresh.slice(0,ch?fresh.length:extra||cardsLeft().fresh)],open:false,n:0};D.total=D.q.length}
+ D={ch,total:0,key:uk("card",bk),q:[...due,...fresh.slice(0,ch?fresh.length:extra||cardsLeft().fresh)],open:false,n:0};D.total=D.q.length}
 // 卡片：正面问题，背面答案，点卡翻面，左右滑选“不会”或“记住了”
 const pic=c=>`<svg class="pic" viewBox="0 0 120 120" aria-hidden="true"><use href="#k${c}"/></svg>`;
 function deck(){
- if(!D||D.key!==uk("card"))deal();
+ if(!D||D.key!==uk("card",bk))deal();
  const L=cardsLeft(),k=D.q[0],nx=D.q[1];
- $("cstat").innerHTML=`学过 <b>${L.seen}</b> / ${CN} 张，已记牢 <b>${L.firm}</b> 张`;
+ $("cstat").innerHTML=`学过 <b>${L.seen}</b> / ${CN[bk]} 张，已记牢 <b>${L.firm}</b> 张`;
  $("cbar").innerHTML=D.total?Array.from({length:D.total},(_,i)=>`<i class="${i<D.n?"pop":""}"></i>`).join(""):"";
  $("cbar").setAttribute("aria-label",`这一组 ${D.total} 张，已完成 ${D.n} 张`);
- if(!k){const c=cs(),n=Object.values(c).filter(o=>o.d===dn()+1).length,fresh=CN-L.seen,ch=D.ch;
-  $("deck").innerHTML=`<div class="fin">${D.n?`<div class="rain" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*83)%900}ms;--c:${["#c92a1e","#0b7a6b","#fff","#2f4fc4"][i%4]}"></i>`).join("")}</div>`:""}<svg class="cap" viewBox="0 0 120 120" aria-hidden="true"><use href="#kwin"/></svg><h2>${D.n?`${D.n} 张，全部搞定！`:ch?"这一章暂时没有要背的":"今天的卡都背完啦"}</h2><p>${n?`明天有 ${n} 张要复习，记得回来。`:"明天没有要复习的卡。"}${fresh?`还有 ${fresh} 张没见过面。`:"100 张都见过面了。"}</p><div class="act">${ch?'<button class="main" data-x="callall">回到今天的卡片</button>':fresh?'<button class="main" data-x="cmore">再来 10 张</button>':""}<a class="btn" href="yaoer.html">去药二做题</a></div></div>`;return}
- const seen=cs()[k.id],name=BK.y2.ch[k.c-1],side=(cls,h,hid)=>`<span class="side ${cls}" aria-hidden="${hid}">${h}</span>`;
- $("deck").innerHTML=`<div class="pile">${D.q.length>2?`<span class="under u2 h${D.q[2].c}"></span>`:""}${nx?`<span class="under h${nx.c}"></span>`:""}<button class="kard h${k.c}" data-x="flip" aria-pressed="false">${side("front",`<span class="tag">${esc(name)}</span>${pic(k.c)}<span class="cq">${esc(k.q)}</span><span class="tip">${seen?"又见面了，还记得吗？":"先猜一猜，再点卡片"}</span>`,false)}${side("back",`<span class="tag">答案</span><span class="ans">${esc(k.a)}</span><span class="why"><svg viewBox="0 0 120 120"><use href="#k${k.c}"/></svg><span>${esc(k.x)}</span></span>`,true)}<span class="stamp no">不会</span><span class="stamp yes">记住了</span></button></div>
+ if(!k){const c=cs(),n=Object.values(c).filter(o=>o.d===dn()+1).length,fresh=CN[bk]-L.seen,ch=D.ch;
+  $("deck").innerHTML=`<div class="fin">${D.n?`<div class="rain" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*83)%900}ms;--c:${["#c92a1e","#0b7a6b","#fff","#2f4fc4"][i%4]}"></i>`).join("")}</div>`:""}<svg class="cap" viewBox="0 0 120 120" aria-hidden="true"><use href="#kwin"/></svg><h2>${D.n?`${D.n} 张，全部搞定！`:ch?"这一章暂时没有要背的":"今天的卡都背完啦"}</h2><p>${n?`明天有 ${n} 张要复习，记得回来。`:"明天没有要复习的卡。"}${fresh?`还有 ${fresh} 张没见过面。`:"所有卡都见过面了。"}</p><div class="act">${ch?'<button class="main" data-x="callall">回到今天的卡片</button>':fresh?'<button class="main" data-x="cmore">再来 10 张</button>':""}<a class="btn" href="#mock">去做题</a></div></div>`;return}
+ const now=$("deck").querySelector(".kard");if(now&&now.dataset.id===k.id&&!now.dataset.out){D.open=now.classList.contains("open");return} // 同一张卡不重画，免得翻回去
+ const seen=cs()[k.id],name=BK[bk].ch[k.c-1],side=(cls,h,hid)=>`<span class="side ${cls}" aria-hidden="${hid}">${h}</span>`;
+ $("deck").innerHTML=`<div class="pile">${D.q.length>2?`<span class="under u2 h${D.q[2].c}"></span>`:""}${nx?`<span class="under h${nx.c}"></span>`:""}<button class="kard h${k.c}" data-id="${k.id}" data-x="flip" aria-pressed="false">${side("front",`<span class="tag">${esc(name)}</span>${pic(k.c)}<span class="cq">${esc(k.q)}</span><span class="tip">${seen?"又见面了，还记得吗？":"先猜一猜，再点卡片"}</span>`,false)}${side("back",`<span class="tag">答案</span><span class="ans">${esc(k.a)}</span><span class="why"><svg viewBox="0 0 120 120"><use href="#k${k.c}"/></svg><span>${esc(k.x)}</span></span>`,true)}<span class="stamp no">不会</span><span class="stamp yes">记住了</span></button></div>
 <div class="act one"><button class="main" data-x="flip">翻开看答案</button></div><div class="rate" hidden><button data-x="rate" data-i="0"><b>不会</b><span>一会儿再来</span></button><button data-x="rate" data-i="1"><b>有点模糊</b><span>明天再来</span></button><button class="main" data-x="rate" data-i="2"><b>记住了！</b><span>${seen&&!seen.l?"明天再来":GAP[up(seen)]+" 天后再来"}</span></button></div>`}
 function flip(){
  const c=$("deck").querySelector(".kard");if(!c||c.dataset.out)return;const o=D.open=!D.open;
@@ -370,11 +371,11 @@ function flip(){
 function rate(g){
  const el=$("deck").querySelector(".kard");if(!el||el.dataset.out)return;
  const c=cs(),k=D.q.shift(),o=c[k.id]||{f:dn()},l=g?g===1?1:up(c[k.id]):0;
- c[k.id]={l,f:o.f,d:dn()+GAP[l],u:Date.now()};LS.set(uk("card"),c);if(g)D.n++;else D.q.splice(Math.min(3,D.q.length),0,k);
+ c[k.id]={l,f:o.f,d:dn()+GAP[l],u:Date.now()};LS.set(uk("card",bk),c);if(g)D.n++;else D.q.splice(Math.min(3,D.q.length),0,k);
  D.open=false;el.dataset.out=1;el.classList.add(["outl","outd","outr"][g]);
  const on=()=>{deck();const b=$("deck").querySelector(".kard,.main");if(b)b.focus({preventScroll:true})};
  matchMedia("(prefers-reduced-motion:reduce)").matches?on():setTimeout(on,260)}
-if(PAGE==="cards"){
+if($("deck")){
  $("cch").onchange=()=>{deal();deck()};
  // 滑动：翻开以后才能左右滑
  let g=null;const box=$("deck"),card=()=>box.querySelector(".kard");
@@ -382,7 +383,7 @@ if(PAGE==="cards"){
  addEventListener("pointermove",e=>{if(!g||!e.isPrimary)return;g.dx=e.clientX-g.x;const c=card();if(!c||Math.abs(g.dx)<8)return;c.classList.add("drag");c.style.setProperty("--dx",g.dx+"px");c.style.setProperty("--rz",g.dx/22+"deg");c.dataset.way=g.dx>60?"yes":g.dx<-60?"no":""});
  const end=cancel=>{if(!g)return;const c=card(),dx=g.dx;g=null;if(!c)return;c.classList.remove("drag");if(Math.abs(dx)>7){c.dataset.slid=1;setTimeout(()=>delete c.dataset.slid,50)}if(!cancel&&Math.abs(dx)>90)rate(dx>0?2:0);else{c.style.removeProperty("--dx");c.style.removeProperty("--rz");c.dataset.way=""}};
  addEventListener("pointerup",()=>end(false));addEventListener("pointercancel",()=>end(true));
- document.addEventListener("keydown",e=>{if(!D||!D.q.length||!D.open||dlg.open||/SELECT|INPUT/.test(e.target.tagName))return;const i="123".indexOf(e.key);if(i>=0)rate(i)})}
+ document.addEventListener("keydown",e=>{if(!$("exam").hidden||!D||!D.q.length||!D.open||dlg.open||/SELECT|INPUT/.test(e.target.tagName))return;const i="123".indexOf(e.key);if(i>=0)rate(i)})}
 
 // ---- 考试倒计时和每日计划 ----
 // plan：e 考试日，s 开始日，b 科目
@@ -403,14 +404,14 @@ function tasks(p){
  const t=dn(),key=JSON.stringify([p,p.b.map(has)]),old=LS.get(uk("today"),null);if(old&&old.day===t&&old.key===key)return old;
  const d=dayPlan(p,t),T=[];
  if(d.exam){const b=d.exam,g=prep(b),n=g&&g.next||1;T.push(has(b)?{k:"exam",t:`限时考试：${BK[b].short}第 ${n} 套`,s:"100 题，90 分钟，按正式考试的要求做。",u:SITE[b],g:"去考试"}:{k:"exam",t:`限时测试：${BK[b].short}免费测试卷`,s:"25 题，25 分钟。",u:SITE[b],g:"去测试"})}
- else d.ch.forEach(c=>T.push({k:"ch"+c[0]+c[1],t:`${d.again?"再练":"学习"}${chn(c)}`,s:has(c[0])?"先看教材，再按章练约 20 题。":"先看教材，再用免费题检查。",u:has(c[0])?`${SITE[c[0]]}#c${c[1]}`:CN&&c[0]==="y2"?`kapian.html#c${c[1]}`:SITE[c[0]],g:has(c[0])?"练这一章":CN&&c[0]==="y2"?"学这一章的卡":`去${BK[c[0]].short}`}));
+ else d.ch.forEach(c=>T.push({k:"ch"+c[0]+c[1],t:`${d.again?"再练":"学习"}${chn(c)}`,s:has(c[0])?"先看教材，再按章练约 20 题。":"先看教材，再用免费题检查。",u:has(c[0])?`${SITE[c[0]]}#c${c[1]}`:CN[c[0]]?`${SITE[c[0]]}#k${c[1]}`:SITE[c[0]],g:has(c[0])?"练这一章":CN[c[0]]?"学这一章的卡":`去${BK[c[0]].short}`}));
  p.b.map(b=>[b,wl(b).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,1).forEach(([b,n])=>T.push({k:"wrong",t:`重练${BK[b].short}错题 ${Math.min(20,n)} 道`,s:"连续答对 2 次，就会移出错题本。",u:SITE[b]+"#book",g:"打开错题本"}));
  const o={day:t,key,T,done:old&&old.day===t?old.done:[]};LS.set(uk("today"),o);return o}
 // 今天的任务，记忆卡的数量随时更新
 function today(){
  const p=LS.get(uk("plan"),null);if(!p||p.e<=dn())return null;
  const o=tasks(p),T=o.T.map(x=>({...x,ok:o.done.includes(x.k)}));
- if(CN&&p.b.includes("y2")){const c=cardsLeft(),n=c.due+c.fresh,did=Object.values(cs()).some(e=>dn(e.u)===dn());if(n||did)T.unshift({k:"card",auto:true,ok:!n,t:n?`药二记忆卡：${[c.due?`复习 ${c.due} 张`:"",c.fresh?`新学 ${c.fresh} 张`:""].filter(Boolean).join("，")}`:"药二记忆卡：今天的学完了",s:"学完会自动打勾。",u:"kapian.html",g:"去学"})}
+ p.b.filter(b=>CN[b]).reverse().forEach(b=>{const c=cardsLeft(b),n=c.due+c.fresh,did=Object.values(cs(b)).some(e=>dn(e.u)===dn()),N=BK[b].short;if(n||did)T.unshift({k:"card"+b,auto:true,ok:!n,t:n?`${N}记忆卡：${[c.due?`复习 ${c.due} 张`:"",c.fresh?`新学 ${c.fresh} 张`:""].filter(Boolean).join("，")}`:`${N}记忆卡：今天的学完了`,s:"学完会自动打勾。",u:SITE[b]+"#cards",g:"去学"})});
  const h=LS.get(uk("days"),{}),v=T.filter(x=>x.ok).length;h[dn()]=[v,T.length];Object.keys(h).forEach(k=>{if(k<dn()-30)delete h[k]});LS.set(uk("days"),h);
  return {p,T,v,left:p.e-dn()}}
 function strip(){
@@ -440,9 +441,11 @@ if(PAGE==="plan"){
  $("plan").addEventListener("submit",e=>{e.preventDefault();const er=e.target.querySelector(".err"),v=$("pd").value,n=Math.round(Date.parse(v+"T00:00:00Z")/864e5),b=[...e.target.querySelectorAll("[name=pb]:checked")].map(x=>x.value),o=LS.get(uk("plan"),null);
   if(!(n>dn()))return er.textContent="请选择今天以后的日期。";if(!b.length)return er.textContent="请至少选一科。";
   const same=o&&o.b.join()===b.join()&&o.e>dn();LS.set(uk("plan"),{e:n,b,s:same?o.s:dn()});PF=false;$("plan").innerHTML="";planner();$("plan").scrollIntoView()})}
-// 从计划页点进来：#c9 练第 9 章，#book 打开错题本
+// 从计划页点进来：#k9 第 9 章的记忆卡，#c9 练第 9 章，#book 打开错题本
 function jump(){
- const h=location.hash,c=/^#c(\d+)$/.exec(h);if(h!=="#book"&&!c)return;
+ const h=location.hash,kc=/^#k(\d+)$/.exec(h);
+ if($("deck")&&(kc||h==="#cards")){if(kc&&BK[bk].ch[kc[1]-1]&&$("cch").value!==kc[1]){$("cch").value=kc[1];deal();deck()}$("cards").scrollIntoView();return}
+ const c=/^#c(\d+)$/.exec(h);if(h!=="#book"&&!c)return;
  history.replaceState(null,"",location.pathname);if(h==="#book")return book();
  if(!has(bk)||!BK[bk].ch[c[1]-1])return;const o=LS.get(uk("run"),null);
  if(o)show(`<h2>有未完成的记录</h2><p>${title(o.src)}还没有做完。开始新的会清除这份记录。</p><div class="act"><button class="main" data-x="resume">继续上次的</button><button data-x="weak" data-c="${+c[1]}">练第${+c[1]}章</button><button data-x="shut">取消</button></div>`);else start({b:bk,c:+c[1]},"drill")}
@@ -501,7 +504,6 @@ document.addEventListener("click",async e=>{
  else if(x==="weak")start({b:bk,c:+b.dataset.c},"drill");
 });
 async function openAcct(){try{if(!user)show("<h2>请稍等</h2><p>正在连接登录服务。</p>");await boot();account()}catch(e){note("暂时无法登录",esc(msg(e)))}}
-if(PAGE==="cards"){const c=/^#c(\d+)$/.exec(location.hash);if(c&&+c[1]<14)$("cch").value=c[1]}
 draw();
 if(/yk_checkout=/.test(location.search))back();else if(inline)openAcct();else if(pend)boot().catch(()=>{pend=false;draw();if($("passline"))$("passline").textContent="暂时连接不上登录服务，已购买的内容没有显示。请检查网络后刷新页面。"}).then(()=>{if(BK[PAGE])jump()});else if(BK[PAGE])jump();
 if(BK[PAGE])addEventListener("hashchange",()=>{if(!run&&!pend)jump()});
