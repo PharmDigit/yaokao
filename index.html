@@ -28,7 +28,7 @@ gtag('js', new Date());
 <meta name="keywords" content="执业药师,药剂师,职业资格,执业药师考试,药剂师职业资格考试,考试题库,模拟题,药学专业知识一,药学专业知识二,药事管理与法规,药学综合知识与技能">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"药考题铺","alternateName":["执业药师考试题库","yaokao.org"],"url":"https://www.yaokao.org/","inLanguage":"zh-CN"}</script>
 <meta name="claude:search" content="药考题铺：中国执业药师（药学类）练习题网站。免费做四科样题，分科购买四科模拟卷，每科 5 套，限时考试、查看成绩和解析、重练错题。黄色首屏，答题卡画成一板可按破的药片。执业药师题库, pharmacist exam question bank storefront.">
-<link rel="stylesheet" href="app.css?v=a239ac7b">
+<link rel="stylesheet" href="app.css?v=fd29d875">
 </head>
 <body data-page="home">
 <header class="band hero">
@@ -41,12 +41,13 @@ gtag('js', new Date());
 <use href="#cap" transform="translate(1040 165) rotate(-28) scale(1.15)"/><use href="#tab" transform="translate(1235 135) rotate(22)"/><use class="lo" href="#cg" transform="translate(850 125) rotate(34)"/><use href="#tab" transform="translate(905 235) rotate(-30) scale(.55)"/><use href="#cg" transform="translate(1215 255) rotate(-14) scale(.8)"/>
 <g class="lo"><use href="#cap" transform="translate(18 470) rotate(62) scale(.8)"/><use href="#tab" transform="translate(1415 480) scale(.9) rotate(40)"/><use href="#cap" transform="translate(1240 830) rotate(18)"/><use href="#tab" transform="translate(1110 900) rotate(-20) scale(.7)"/><use href="#cg" transform="translate(30 880) rotate(-35)"/></g>
 </svg><div class="in">
-<nav aria-label="网站导航"><a class="brand" href="/">药考题铺</a><a href="/" aria-current=page>首页</a><a href="yaoyi.html"><span class="l">药学专业知识（一）</span><span class="s">药一</span></a><a href="yaoer.html"><span class="l">药学专业知识（二）</span><span class="s">药二</span></a><a href="fagui.html"><span class="l">药事管理与法规</span><span class="s">法规</span></a><a href="zonghe.html"><span class="l">药学综合知识与技能</span><span class="s">综合</span></a><a href="guide.html">使用手册</a><a id="acct" href="account.html">登录</a></nav>
+<nav aria-label="网站导航"><a class="brand" href="/">药考题铺</a><a href="/" aria-current=page>首页</a><a href="yaoyi.html"><span class="l">药学专业知识（一）</span><span class="s">药一</span></a><a href="yaoer.html"><span class="l">药学专业知识（二）</span><span class="s">药二</span></a><a href="fagui.html"><span class="l">药事管理与法规</span><span class="s">法规</span></a><a href="zonghe.html"><span class="l">药学综合知识与技能</span><span class="s">综合</span></a><a href="jihua.html"><span class="l">每日计划</span><span class="s">计划</span></a><a href="guide.html"><span class="l">使用手册</span><span class="s">手册</span></a><a id="acct" href="account.html">登录</a></nav>
 <div class="top"><h1>执业药师考试题库，<br>先做再买</h1><p>四科各 25 道免费样题。做完马上看答案和解析，不用注册。</p></div>
 <div class="tabs" id="tabs"></div>
 <div class="desk"><section class="q" id="q" aria-live="polite"></section>
 <aside class="pack"><h3>答题卡</h3><div class="pills" id="pills"></div><dl><div><dt>已做</dt><dd id="sDone">0</dd></div><div><dt>正确率</dt><dd id="sRate">–</dd></div><div><dt>错题</dt><dd id="sWrong">0</dd></div></dl><button id="redo">只练错题</button><button id="reset">清空记录</button></aside></div>
 </div></header>
+<section class="band slim"><div class="in" id="today"></div></section>
 <section class="band home" id="mock"><div class="in"><h2>选一科开始</h2><div class="cards"><div><div><h3>药学专业知识（一）</h3><p>药物化学、药剂学、药理学基础和药物分析</p><p>免费测试 25 题，模拟卷 5 套 500 题</p><p data-st="y1"></p></div><a class="btn main" href="yaoyi.html">进入药一</a></div><div><div><h3>药学专业知识（二）</h3><p>各系统疾病用药的特点、不良反应和合理使用</p><p>免费测试 25 题，模拟卷 5 套 500 题</p><p data-st="y2"></p></div><a class="btn main" href="yaoer.html">进入药二</a></div><div><div><h3>药事管理与法规</h3><p>药品管理法、执业药师管理、处方和特殊药品管理</p><p>免费测试 25 题，模拟卷 5 套 500 题</p><p data-st="fg"></p></div><a class="btn main" href="fagui.html">进入法规</a></div><div><div><h3>药学综合知识与技能</h3><p>药学服务、处方审核、常见病用药指导和中毒解救</p><p>免费测试 25 题，模拟卷 5 套 500 题</p><p data-st="zh"></p></div><a class="btn main" href="zonghe.html">进入综合</a></div></div></div></section>
 <section class="band"><div class="in"><h2>帮您找到该补的地方</h2><p>这些功能不购买也能用。<a href="guide.html">看使用手册</a></p><div class="tools"><div><img src="guide/ready.webp" width="600" height="1077" loading="lazy" alt="考试准备程度页面截图"><h3>考试准备程度</h3><p>满分 100 分，告诉您哪几章弱、下一步练什么。</p></div><div><img src="guide/chart.webp" width="600" height="1077" loading="lazy" alt="进步曲线页面截图"><h3>进步曲线</h3><p>每次限时考试的成绩连成曲线，看分数有没有提高。</p></div><div><img src="guide/book.webp" width="600" height="1077" loading="lazy" alt="错题本页面截图"><h3>错题本</h3><p>答错的题自动收进来，连续答对 2 次才移出。</p></div></div></div></section>
 <section class="band" id="price"><svg class="art a2" viewBox="0 0 520 190" aria-hidden="true"><use href="#cap" transform="translate(400 70) rotate(-20) scale(.8)"/><use href="#cg" transform="translate(220 60) rotate(24) scale(.7)"/><use href="#tab" transform="translate(300 100) scale(.4)"/></svg><div class="in"><h2>一次付清，使用 12 个月</h2>
@@ -64,7 +65,7 @@ gtag('js', new Date());
 <p>报名条件和考试时间每年公布，请以中国人事考试网和当地公告为准。</p></div></section>
 <section class="band" id="faq"><div class="in"><h2>常见问题</h2><div>
 <details open><summary>题目是历年真题吗？</summary><p>不是。题目是自编的练习题，用来检查知识点掌握情况，不代表考试原题，也不承诺押题或通过。</p></details>
-<details><summary>不购买可以用哪些功能？</summary><p>每科都可以做 25 题的免费测试卷，使用错题本、考试准备程度评分和进步曲线，并试看第 1 套模拟卷的 5 道题。完整的 5 套模拟卷和按章练习需要购买。</p></details>
+<details><summary>不购买可以用哪些功能？</summary><p>每科都可以做 25 题的免费测试卷，使用错题本、考试准备程度评分、进步曲线和每日计划，并试看第 1 套模拟卷的 5 道题。完整的 5 套模拟卷和按章练习需要购买。</p></details>
 <details><summary>药剂师考试和执业药师考试是一回事吗？</summary><p>平时说的“药剂师资格证考试”多指执业药师职业资格考试，本网站的题库就是为它编写的。医院里药士、药师等职称的考试是另一类考试，本网站没有专门的题目。</p></details>
 <details><summary>付款后怎么使用？</summary><p>题库为在线内容，不寄送实物。付款成功后，用付款时的账户登录本网站即可使用，通常几秒内开通。</p></details>
 <details><summary>没有开通、付错款或需要退款怎么办？</summary><p>请写信到 support@pharmdigit.com，说明注册用的手机号或邮箱、付款时间和付款方式。</p></details>
@@ -75,7 +76,7 @@ gtag('js', new Date());
 <footer class="band"><div class="in">药考题铺由 PharmDigit 制作，是独立练习网站，与国家药品监督管理局、人事考试机构没有关联。内容仅供备考学习，不作为用药建议。联系邮箱：support@pharmdigit.com。<a href="guide.html">使用手册</a>。本网站使用 Google Analytics 统计访问和操作次数，不发送您的手机号、邮箱或答题内容。</div></footer>
 <dialog id="dlg" aria-live="polite"></dialog>
 <main id="exam" hidden></main>
-<script src="app.js?v=15e8857a"></script>
+<script src="app.js?v=254350ff"></script>
 <script>
 {
 const S=[["y1","药学专业知识（一）","药剂、药化、药动学和药品质量的基础与计算"],["y2","药学专业知识（二）","各系统用药的选择、不良反应和相互作用"],["fg","药事管理与法规","药品管理法、处方管理和特殊药品管理"],["zh","药学综合知识与技能","用药指导、常见病与慢病管理、临床计算"]];
