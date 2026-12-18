@@ -229,7 +229,7 @@ function draw(){
  document.querySelectorAll("[data-st]").forEach(e=>{const b=e.dataset.st,p=prep(b);e.textContent=(has(b)?"已开通。":"")+(p?`准备程度 ${p.s} 分${p.trial?"（初步）":""}。`:"")});
  if(!$("papers"))return;
  if(pend){$("passline").textContent="正在读取您的账户…";return}
- const B=BK[bk],ok=has(bk),H=LS.get(uk("hist",bk),{}),R0=LS.get(uk("run"),null),R=R0&&sb(R0.src)===bk&&(ok||R0.src.f||R0.src.ids)?R0:null,my=ok?null:new Set([...FREE(bk),...LOOK[bk]].map(q=>q.id)),W=wl(bk).filter(i=>ok||my.has(i));
+ const B=BK[bk],ok=has(bk),H=LS.get(uk("hist",bk),{}),HL=logs(bk).forEach(e=>{if(!e.p)return;const o=H[e.p]||(H[e.p]={best:0,last:0,n:1});o.best=Math.max(o.best,e.s);if(o.n)o.last=e.s}),R0=LS.get(uk("run"),null),R=R0&&sb(R0.src)===bk&&(ok||R0.src.f||R0.src.ids)?R0:null,my=ok?null:new Set([...FREE(bk),...LOOK[bk]].map(q=>q.id)),W=wl(bk).filter(i=>ok||my.has(i));
  $("mockBuy").innerHTML=ok?"":`<button class="main" data-x="buy" data-b="${bk}">购买${B.short}全部 5 套，¥200</button>`;
  $("passline").innerHTML=ok?`已开通，${till(bk)}。`:user&&passErr?esc(passErr):"不购买也可以做免费测试，使用错题本、准备程度评分和进步曲线。5 套模拟卷需要购买。<a href=\"guide.html\">看使用手册</a>";
  $("prog").innerHTML=progress(bk);
