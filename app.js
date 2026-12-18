@@ -337,7 +337,7 @@ function progress(b){
 
 // ---- 记忆卡：CN 是各科的张数，没有的科目不显示 ----
 // 每张：l 记牢程度 0-5，d 下次复习日，f 第一次学的日子，u 更新时间
-const CN={"y2": 100},dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
+const CN={"y2": 260},dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
 let D=null;
 // 选“记住了”以后的程度：新卡隔 3 天，刚才不会的隔 1 天，以后逐级拉长
 const up=o=>o?Math.min(5,o.l+1):2;
