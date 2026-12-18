@@ -229,7 +229,7 @@ function adopt(){
 function draw(){
  $("acct").textContent=user||pend?"我的账户":"登录";
  document.querySelectorAll("[data-st]").forEach(e=>{const b=e.dataset.st,p=prep(b);e.textContent=(has(b)?"已开通。":"")+(p?`准备程度 ${p.s} 分${p.trial?"（初步）":""}。`:"")});
- if($("deck")&&!run)deck();if(PAGE==="plan")planner();if($("today"))strip();
+ if($("deck")&&!run)deck();if($("plan"))planner();
  if(!$("papers"))return;
  if(pend){$("passline").textContent="正在读取您的账户…";return}
  const B=BK[bk],ok=has(bk),H=LS.get(uk("hist",bk),{}),HL=logs(bk).forEach(e=>{if(!e.p)return;const o=H[e.p]||(H[e.p]={best:0,last:0,n:1});o.best=Math.max(o.best,e.s);if(o.n)o.last=e.s}),R0=LS.get(uk("run"),null),R=R0&&sb(R0.src)===bk&&(ok||R0.src.f||R0.src.ids)?R0:null,my=ok?null:new Set([...FREE(bk),...LOOK[bk]].map(q=>q.id)),W=wl(bk).filter(i=>ok||my.has(i));
@@ -415,12 +415,9 @@ function today(){
  p.b.filter(b=>CN[b]).reverse().forEach(b=>{const c=cardsLeft(b),n=c.due+c.fresh,did=Object.values(cs(b)).some(e=>dn(e.u)===dn()),N=BK[b].short;if(n||did)T.unshift({k:"card"+b,auto:true,ok:!n,t:n?`${N}记忆卡：${[c.due?`复习 ${c.due} 张`:"",c.fresh?`新学 ${c.fresh} 张`:""].filter(Boolean).join("，")}`:`${N}记忆卡：今天的学完了`,s:"学完会自动打勾。",u:SITE[b]+"#cards",g:"去学"})});
  const h=LS.get(uk("days"),{}),v=T.filter(x=>x.ok).length;h[dn()]=[v,T.length];Object.keys(h).forEach(k=>{if(k<dn()-30)delete h[k]});LS.set(uk("days"),h);
  return {p,T,v,left:p.e-dn()}}
-function strip(){
- const d=today(),p=LS.get(uk("plan"),null);
- $("today").innerHTML=d?`<p><b>距离考试 ${d.left} 天</b>　今天 ${d.T.length} 件事，已完成 ${d.v} 件</p><a class="btn" href="jihua.html">看今天的计划</a>`:p&&p.e===dn()?"<p><b>今天考试，祝您顺利。</b></p>":'<p><b>离考试还有多少天？</b>　填上考试日期，每天告诉您学什么。免费，不用注册。</p><a class="btn" href="jihua.html">制订计划</a>'}
 const iso=n=>new Date(n*864e5).toISOString().slice(0,10);
 function form(p){
- return `<form id="pf"><h2>${p?"修改计划":"填写考试日期"}</h2><label for="pd">考试日期</label><input id="pd" type="date" required min="${iso(dn()+1)}" max="${iso(dn()+800)}" value="${p&&p.e>dn()?iso(p.e):""}"><p class="key">考试日期每年由人事考试网公布。还没公布时，可以先填一个大概的日期，以后再改。2026 年是 10 月 31 日和 11 月 1 日。</p><fieldset><legend>要考哪几科</legend>${Object.keys(BK).map(b=>`<label class="ck"><input type="checkbox" name="pb" value="${b}" ${!p||p.b.includes(b)?"checked":""}><span>${BK[b].name}</span></label>`).join("")}</fieldset><p class="err" role="alert"></p><div class="act"><button class="main">${p?"保存":"生成计划"}</button>${p?'<button type="button" data-x="pcancel">取消</button>':""}</div></form>`}
+ return `<form id="pf"><label for="pd">考试日期</label><input id="pd" type="date" required min="${iso(dn()+1)}" max="${iso(dn()+800)}" value="${p&&p.e>dn()?iso(p.e):""}"><p class="key">考试日期每年由人事考试网公布。还没公布时，可以先填一个大概的日期，以后再改。2026 年是 10 月 31 日和 11 月 1 日。</p><fieldset><legend>要考哪几科</legend>${Object.keys(BK).map(b=>`<label class="ck"><input type="checkbox" name="pb" value="${b}" ${!p||p.b.includes(b)?"checked":""}><span>${BK[b].name}</span></label>`).join("")}</fieldset><p class="err" role="alert"></p><div class="act"><button class="main">${p?"保存":"生成计划"}</button>${p?'<button type="button" data-x="pcancel">取消</button>':""}</div></form>`}
 function planner(){
  const p=LS.get(uk("plan"),null),box=$("plan");
  if($("pf")&&box.dataset.u===uk("plan")&&(PF||!p))return;
@@ -432,16 +429,17 @@ function planner(){
  const t=dn(),h=LS.get(uk("days"),{}),end=p.e-30,first=chapters(p).length,wk=["日","一","二","三","四","五","六"],w=n=>wk[new Date(n*864e5).getUTCDay()];
  let fin=0,m=dayPlan(p,p.s+(isExam(p,0)?1:0)).ch;m=m?m.length:1;for(let i=0,n=0;i<p.e-p.s;i++){if(!isExam(p,i)&&++n*m>=first){fin=p.s+i;break}}
  const next=Array.from({length:6},(_,i)=>t+i+1).filter(n=>n<p.e).map(n=>{const x=dayPlan(p,n);return `<li><b>${dt(n)}，周${w(n)}</b><span>${x.exam?`${BK[x.exam].short}${has(x.exam)?"限时考试":"免费测试卷"}`:x.ch.map(chn).join("、")}</span></li>`}).join("");
+ const was=box.querySelector(".more"),op=was&&was.open;
  box.innerHTML=`<div class="count"><p>距离考试</p><p class="big"><b>${d.left}</b> 天</p><p>${iso(p.e).replace(/-/g,"/")}，考${p.b.length===4?"四科":p.b.map(b=>BK[b].short).join("、")}</p><button data-x="pedit">修改计划</button></div>
-<div><h2>今天的任务</h2><p class="sub">${d.v===d.T.length?"全部完成，明天继续。":`共 ${d.T.length} 件，已完成 ${d.v} 件。`}</p><ul class="tk">${d.T.map(x=>`<li class="${x.ok?"ok":""}"><label><input type="checkbox" data-k="${x.k}" ${x.ok?"checked":""} ${x.auto?"disabled":""}><span><b>${esc(x.t)}</b><small>${x.s}</small></span></label><a class="btn" href="${x.u}">${x.g}</a></li>`).join("")}</ul>
+<div><h3>今天的任务</h3><p class="sub">${d.v===d.T.length?"全部完成，明天继续。":`共 ${d.T.length} 件，已完成 ${d.v} 件。`}</p><ul class="tk">${d.T.map(x=>`<li class="${x.ok?"ok":""}"><label><input type="checkbox" data-k="${x.k}" ${x.ok?"checked":""} ${x.auto?"disabled":""}><span><b>${esc(x.t)}</b><small>${x.s}</small></span></label><a class="btn" href="${x.u}">${x.g}</a></li>`).join("")}</ul>
 <h3>最近 7 天</h3><ol class="wk">${Array.from({length:7},(_,i)=>t-6+i).map(n=>{const x=h[n],f=x&&x[0]===x[1]&&x[1],c=f?"full":x&&x[0]?"part":"";return `<li class="${c}"><span>${n===t?"今天":"周"+w(n)}</span><i aria-label="${f?"全部完成":c?"完成一部分":"没有完成"}">${x?`${x[0]}/${x[1]}`:"–"}</i></li>`}).join("")}</ol></div>
-<div class="wide"><h2>接下来几天</h2><ul class="nx">${next||"<li><span>明天就是考试日，今天早点休息。</span></li>"}</ul></div>
-<div class="wide"><h2>到考试前的安排</h2><ul class="nx">${fin&&fin<p.e?`<li><b>${dt(p.s)} 至 ${dt(fin)}</b><span>第一轮：${first} 章各学一遍，每天 ${m} 章${fin-p.s>6?"，每 7 天考一次":""}。</span></li>${fin+1<end?`<li><b>${dt(fin+1)} 至 ${dt(end-1)}</b><span>第二轮：有模拟卷成绩时，先练正确率低于 80% 的章；没有成绩时，再按顺序过一遍。</span></li>`:""}`:`<li><b>现在到考试前</b><span>时间不够把 ${first} 章全学一遍。请先学自己最不熟的章，或先准备一部分科目。</span></li>`}<li><b>考前 30 天</b><span>每 3 天考一次，其余时间补薄弱章节和错题。</span></li></ul><p class="key">计划按日期安排。某一天没做，任务不会累加到第二天。计划和完成情况保存在当前浏览器里。</p></div>`}
-if(PAGE==="plan"){
+<details class="wide more"><summary>看接下来几天和整体安排</summary><h3>接下来几天</h3><ul class="nx">${next||"<li><span>明天就是考试日，今天早点休息。</span></li>"}</ul>
+<h3>到考试前的安排</h3><ul class="nx">${fin&&fin<p.e?`<li><b>${dt(p.s)} 至 ${dt(fin)}</b><span>第一轮：${first} 章各学一遍，每天 ${m} 章${fin-p.s>6?"，每 7 天考一次":""}。</span></li>${fin+1<end?`<li><b>${dt(fin+1)} 至 ${dt(end-1)}</b><span>第二轮：有模拟卷成绩时，先练正确率低于 80% 的章；没有成绩时，再按顺序过一遍。</span></li>`:""}`:`<li><b>现在到考试前</b><span>时间不够把 ${first} 章全学一遍。请先学自己最不熟的章，或先准备一部分科目。</span></li>`}<li><b>考前 30 天</b><span>每 3 天考一次，其余时间补薄弱章节和错题。</span></li></ul><p class="key">计划按日期安排。某一天没做，任务不会累加到第二天。计划和完成情况保存在当前浏览器里。</p></details>`;if(op)box.querySelector(".more").open=true}
+if($("plan")){
  $("plan").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;const o=LS.get(uk("today"),null);if(!o)return;o.done=e.target.checked?[...new Set([...o.done,k])]:o.done.filter(x=>x!==k);LS.set(uk("today"),o);planner();const b=$("plan").querySelector(`[data-k="${k}"]`);if(b)b.focus({preventScroll:true})});
  $("plan").addEventListener("submit",e=>{e.preventDefault();const er=e.target.querySelector(".err"),v=$("pd").value,n=Math.round(Date.parse(v+"T00:00:00Z")/864e5),b=[...e.target.querySelectorAll("[name=pb]:checked")].map(x=>x.value),o=LS.get(uk("plan"),null);
   if(!(n>dn()))return er.textContent="请选择今天以后的日期。";if(!b.length)return er.textContent="请至少选一科。";
-  const same=o&&o.b.join()===b.join()&&o.e>dn();LS.set(uk("plan"),{e:n,b,s:same?o.s:dn()});PF=false;$("plan").innerHTML="";planner();$("plan").scrollIntoView()})}
+  const same=o&&o.b.join()===b.join()&&o.e>dn();LS.set(uk("plan"),{e:n,b,s:same?o.s:dn()});PF=false;$("plan").innerHTML="";planner();$("daily").scrollIntoView()})}
 // 从计划页点进来：#k9 第 9 章的记忆卡，#c9 练第 9 章，#book 打开错题本
 function jump(){
  const h=location.hash,kc=/^#k(\d+)$/.exec(h);
