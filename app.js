@@ -337,7 +337,7 @@ function progress(b){
 
 // ---- 记忆卡（药二）----
 // 每张：l 记牢程度 0-5，d 下次复习日，f 第一次学的日子，u 更新时间
-const CN=0,dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
+const CN=100,dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
 let D=null;
 // 选“记住了”以后的程度：新卡隔 3 天，刚才不会的隔 1 天，以后逐级拉长
 const up=o=>o?Math.min(5,o.l+1):2;
@@ -348,21 +348,40 @@ function quota(){const p=LS.get(uk("plan"),null);if(!p||!p.b.includes("y2"))retu
 function deal(extra=0){
  const c=cs(),t=dn(),ch=+$("cch").value,all=[...document.querySelectorAll(".cd")].map(e=>({id:e.dataset.id,c:+e.dataset.c,q:e.querySelector("summary").textContent,a:e.querySelector(".a").textContent,x:e.querySelector(".key").textContent})).filter(k=>!ch||k.c===ch),
   due=all.filter(k=>c[k.id]&&c[k.id].d<=t).sort((x,y)=>c[x.id].d-c[y.id].d),fresh=all.filter(k=>!c[k.id]);
- D={key:uk("card"),q:[...due,...fresh.slice(0,ch?fresh.length:extra||cardsLeft().fresh)],open:false,n:0,more:fresh.length}}
+ if(!ch){const nth={};all.forEach(k=>k.n=nth[k.c]=(nth[k.c]||0)+1);fresh.sort((x,y)=>x.n-y.n||x.c-y.c)} // 各章轮流出新卡
+ D={ch,total:0,key:uk("card"),q:[...due,...fresh.slice(0,ch?fresh.length:extra||cardsLeft().fresh)],open:false,n:0};D.total=D.q.length}
+// 卡片：正面问题，背面答案，点卡翻面，左右滑选“不会”或“记住了”
+const pic=c=>`<svg class="pic" viewBox="0 0 120 120" aria-hidden="true"><use href="#k${c}"/></svg>`;
 function deck(){
  if(!D||D.key!==uk("card"))deal();
- const L=cardsLeft(),k=D.q[0],B=BK.y2;
- $("cstat").textContent=`学过 ${L.seen} / ${CN} 张，已记牢 ${L.firm} 张`;
- if(!k){const c=cs(),n=Object.values(c).filter(o=>o.d===dn()+1).length,fresh=CN-L.seen,ch=+$("cch").value;
-  $("deck").innerHTML=`<div class="face end"><h2>${ch?"这一章现在没有要复习的卡":"今天的卡片学完了"}</h2><p>${n?`明天要复习 ${n} 张。`:"明天没有到期的卡。"}${fresh?`还有 ${fresh} 张没学过。`:"100 张都学过了，到期时会再出现。"}</p><div class="act">${ch?'<button class="main" data-x="callall">回到今天的卡片</button>':fresh?'<button class="main" data-x="cmore">再学 10 张新卡</button>':""}<a class="btn" href="yaoer.html">去药二做题</a></div></div>`;return}
- const seen=cs()[k.id];
- $("deck").innerHTML=`<div class="face"><p class="meta">${esc(B.ch[k.c-1])}　${seen?"复习":"新卡"}，还剩 ${D.q.length} 张</p><p class="cq">${esc(k.q)}</p>${D.open?`<div class="ca" tabindex="-1"><p>${esc(k.a)}</p><p class="key">${esc(k.x)}</p></div><div class="rate"><button data-x="rate" data-i="0"><b>不会</b><span>一会儿再出现</span></button><button data-x="rate" data-i="1"><b>模糊</b><span>明天复习</span></button><button class="main" data-x="rate" data-i="2"><b>记住了</b><span>${seen&&!seen.l?"明天复习":GAP[up(seen)]+" 天后复习"}</span></button></div>`:'<p class="think">先在心里说出答案，再翻卡。</p><div class="act"><button class="main" data-x="flip">看答案</button></div>'}</div>`}
+ const L=cardsLeft(),k=D.q[0],nx=D.q[1];
+ $("cstat").innerHTML=`学过 <b>${L.seen}</b> / ${CN} 张，已记牢 <b>${L.firm}</b> 张`;
+ $("cbar").innerHTML=D.total?Array.from({length:D.total},(_,i)=>`<i class="${i<D.n?"pop":""}"></i>`).join(""):"";
+ $("cbar").setAttribute("aria-label",`这一组 ${D.total} 张，已完成 ${D.n} 张`);
+ if(!k){const c=cs(),n=Object.values(c).filter(o=>o.d===dn()+1).length,fresh=CN-L.seen,ch=D.ch;
+  $("deck").innerHTML=`<div class="fin">${D.n?`<div class="rain" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*83)%900}ms;--c:${["#c92a1e","#0b7a6b","#fff","#2f4fc4"][i%4]}"></i>`).join("")}</div>`:""}<svg class="cap" viewBox="0 0 120 120" aria-hidden="true"><use href="#kwin"/></svg><h2>${D.n?`${D.n} 张，全部搞定！`:ch?"这一章暂时没有要背的":"今天的卡都背完啦"}</h2><p>${n?`明天有 ${n} 张要复习，记得回来。`:"明天没有要复习的卡。"}${fresh?`还有 ${fresh} 张没见过面。`:"100 张都见过面了。"}</p><div class="act">${ch?'<button class="main" data-x="callall">回到今天的卡片</button>':fresh?'<button class="main" data-x="cmore">再来 10 张</button>':""}<a class="btn" href="yaoer.html">去药二做题</a></div></div>`;return}
+ const seen=cs()[k.id],name=BK.y2.ch[k.c-1],side=(cls,h,hid)=>`<span class="side ${cls}" aria-hidden="${hid}">${h}</span>`;
+ $("deck").innerHTML=`<div class="pile">${D.q.length>2?`<span class="under u2 h${D.q[2].c}"></span>`:""}${nx?`<span class="under h${nx.c}"></span>`:""}<button class="kard h${k.c}" data-x="flip" aria-pressed="false">${side("front",`<span class="tag">${esc(name)}</span>${pic(k.c)}<span class="cq">${esc(k.q)}</span><span class="tip">${seen?"又见面了，还记得吗？":"先猜一猜，再点卡片"}</span>`,false)}${side("back",`<span class="tag">答案</span><span class="ans">${esc(k.a)}</span><span class="why"><svg viewBox="0 0 120 120"><use href="#k${k.c}"/></svg><span>${esc(k.x)}</span></span>`,true)}<span class="stamp no">不会</span><span class="stamp yes">记住了</span></button></div>
+<div class="act one"><button class="main" data-x="flip">翻开看答案</button></div><div class="rate" hidden><button data-x="rate" data-i="0"><b>不会</b><span>一会儿再来</span></button><button data-x="rate" data-i="1"><b>有点模糊</b><span>明天再来</span></button><button class="main" data-x="rate" data-i="2"><b>记住了！</b><span>${seen&&!seen.l?"明天再来":GAP[up(seen)]+" 天后再来"}</span></button></div>`}
+function flip(){
+ const c=$("deck").querySelector(".kard");if(!c||c.dataset.out)return;const o=D.open=!D.open;
+ c.classList.toggle("open",o);c.setAttribute("aria-pressed",o);c.querySelector(".front").setAttribute("aria-hidden",o);c.querySelector(".back").setAttribute("aria-hidden",!o);
+ if(o){$("deck").querySelector(".one").hidden=true;$("deck").querySelector(".rate").hidden=false;c.focus({preventScroll:true})}}
 function rate(g){
+ const el=$("deck").querySelector(".kard");if(!el||el.dataset.out)return;
  const c=cs(),k=D.q.shift(),o=c[k.id]||{f:dn()},l=g?g===1?1:up(c[k.id]):0;
- c[k.id]={l,f:o.f,d:dn()+GAP[l],u:Date.now()};LS.set(uk("card"),c);if(!g)D.q.splice(Math.min(3,D.q.length),0,k);
- D.open=false;deck();const b=$("deck").querySelector(".main");if(b)b.focus({preventScroll:true})}
+ c[k.id]={l,f:o.f,d:dn()+GAP[l],u:Date.now()};LS.set(uk("card"),c);if(g)D.n++;else D.q.splice(Math.min(3,D.q.length),0,k);
+ D.open=false;el.dataset.out=1;el.classList.add(["outl","outd","outr"][g]);
+ const on=()=>{deck();const b=$("deck").querySelector(".kard,.main");if(b)b.focus({preventScroll:true})};
+ matchMedia("(prefers-reduced-motion:reduce)").matches?on():setTimeout(on,260)}
 if(PAGE==="cards"){
  $("cch").onchange=()=>{deal();deck()};
+ // 滑动：翻开以后才能左右滑
+ let g=null;const box=$("deck"),card=()=>box.querySelector(".kard");
+ box.addEventListener("pointerdown",e=>{const c=e.target.closest(".kard");if(c&&D.open&&e.isPrimary&&!e.button)g={x:e.clientX,y:e.clientY,dx:0}});
+ addEventListener("pointermove",e=>{if(!g||!e.isPrimary)return;g.dx=e.clientX-g.x;const c=card();if(!c||Math.abs(g.dx)<8)return;c.classList.add("drag");c.style.setProperty("--dx",g.dx+"px");c.style.setProperty("--rz",g.dx/22+"deg");c.dataset.way=g.dx>60?"yes":g.dx<-60?"no":""});
+ const end=cancel=>{if(!g)return;const c=card(),dx=g.dx;g=null;if(!c)return;c.classList.remove("drag");if(Math.abs(dx)>7){c.dataset.slid=1;setTimeout(()=>delete c.dataset.slid,50)}if(!cancel&&Math.abs(dx)>90)rate(dx>0?2:0);else{c.style.removeProperty("--dx");c.style.removeProperty("--rz");c.dataset.way=""}};
+ addEventListener("pointerup",()=>end(false));addEventListener("pointercancel",()=>end(true));
  document.addEventListener("keydown",e=>{if(!D||!D.q.length||!D.open||dlg.open||/SELECT|INPUT/.test(e.target.tagName))return;const i="123".indexOf(e.key);if(i>=0)rate(i)})}
 
 // ---- 考试倒计时和每日计划 ----
@@ -473,7 +492,7 @@ document.addEventListener("click",async e=>{
  else if(x==="result")result();
  else if(x==="leave")leave();
  else if(x==="prog"){leave();$("prog").scrollIntoView()}
- else if(x==="flip"){D.open=true;deck();$("deck").querySelector(".ca").focus({preventScroll:true})}
+ else if(x==="flip"){if(!b.dataset.slid)flip()}
  else if(x==="rate")rate(i);
  else if(x==="cmore"){deal(10);deck()}
  else if(x==="callall"){$("cch").value="0";deal();deck()}
