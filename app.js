@@ -235,6 +235,7 @@ function draw(){
  const B=BK[bk],ok=has(bk),H=LS.get(uk("hist",bk),{}),HL=logs(bk).forEach(e=>{if(!e.p)return;const o=H[e.p]||(H[e.p]={best:0,last:0,n:1});o.best=Math.max(o.best,e.s);if(o.n)o.last=e.s}),R0=LS.get(uk("run"),null),R=R0&&sb(R0.src)===bk&&(ok||R0.src.f||R0.src.ids)?R0:null,my=ok?null:new Set([...FREE(bk),...LOOK[bk]].map(q=>q.id)),W=wl(bk).filter(i=>ok||my.has(i));
  $("mockBuy").innerHTML=ok?"":`<button class="main" data-x="buy" data-b="${bk}">购买${B.short}全部 5 套，¥200</button>`;
  $("passline").innerHTML=ok?`已开通，${till(bk)}。`:user&&passErr?esc(passErr):"不购买也可以做免费测试，使用错题本、准备程度评分和进步曲线。5 套模拟卷需要购买。<a href=\"guide.html\">看使用手册</a>";
+ if($("jb"))$("jb").textContent=`错题本（${W.length}）`;
  $("prog").innerHTML=progress(bk);
  const fl=logs(bk).filter(e=>!e.p),ft=R&&R.src.f==="t";
  $("papers").innerHTML=(ok?"":`<div class="paper"><div><h3>免费测试卷</h3><p>${fl.length?`最近 ${fl[fl.length-1].s} 分，最高 ${Math.max(...fl.map(e=>e.s))} 分`:"25 题，限时 25 分钟，按百分制计分，不用注册"}${ft?"，有未完成的记录":""}</p></div><div class="act">${ft?'<button class="main" data-x="resume">继续</button>':""}<button ${ft?"":'class="main"'} data-x="start" data-f="t" data-mode="exam">限时测试</button><button data-x="start" data-f="t" data-mode="drill">逐题练习</button></div></div>`)+Array.from({length:CFG.papers},(x,i)=>{const n=i+1,h=H[n],on=R&&R.src.p===n;return `<div class="paper"><div><h3>第 ${n} 套</h3><p>${h?`最近 ${h.last} 分，最高 ${h.best} 分`:"100 题，满分 100 分"}${on?"，有未完成的记录":""}${ok?"":n===1?"。可免费试看 5 题":"。购买后可做"}</p></div><div class="act">${ok?(on?`<button class="main" data-x="resume">继续</button>`:"")+`<button ${on?"":'class="main"'} data-x="start" data-p="${n}" data-mode="exam">限时考试</button><button data-x="start" data-p="${n}" data-mode="drill">逐题练习</button>`:n===1?'<button data-x="start" data-f="l" data-mode="drill">试看 5 题</button>':""}</div></div>`}).join("");
@@ -454,7 +455,7 @@ function jump(){
 let V=null;
 async function book(){
  show("<h2>正在打开错题本</h2><p>请稍等。</p>");
- try{const qs=await pool(bk);V={b:bk,qs:new Map(qs.map(q=>[q.id,q])),c:0,two:false,max:30};shut();document.body.classList.add("testing");$("exam").hidden=false;shelf();scrollTo(0,0)}
+ try{if(pend)await boot().catch(()=>{});const qs=await pool(bk);V={b:bk,qs:new Map(qs.map(q=>[q.id,q])),c:0,two:false,max:30};shut();document.body.classList.add("testing");$("exam").hidden=false;shelf();scrollTo(0,0)}
  catch(e){if(e.status===403){await check();draw()}note("没有打开",esc(msg(e)))}}
 function pickw(){const m=wb(V.b);return wl(V.b).map(i=>V.qs.get(i)).filter(q=>q&&(!V.c||q.c===V.c)&&(!V.two||m[q.id].n>1)).sort((x,y)=>m[y.id].n-m[x.id].n||m[y.id].t-m[x.id].t)}
 function shelf(){
