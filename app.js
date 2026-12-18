@@ -256,9 +256,9 @@ async function start(src,mode,old){
   run=old||{src,mode,ans:{},at:0,end:mode==="exam"?Date.now()+mins(src)*60000:0};run.qs=qs;run.tmp=[];run.done=false;
   shut();keep();enter();if(run.end&&Date.now()>=run.end)finish();else paint()}
  catch(e){if(e.status===403){await check();draw()}note("没有打开",esc(msg(e)))}}
-const keep=()=>{const {src,mode,ans,at,end}=run;LS.set(uk("run"),{src,mode,ans,at,end})};
+const keep=()=>{backY=null;const {src,mode,ans,at,end}=run;LS.set(uk("run"),{src,mode,ans,at,end})};
 function enter(){document.body.classList.add("testing");$("exam").hidden=false;scrollTo(0,0);clearInterval(tick);if(run.end)tick=setInterval(clock,1000)}
-function leave(){clearInterval(tick);run=null;document.body.classList.remove("testing");$("exam").hidden=true;$("exam").innerHTML="";draw();$("mock").scrollIntoView();sync()}
+function leave(){clearInterval(tick);run=null;document.body.classList.remove("testing");$("exam").hidden=true;$("exam").innerHTML="";draw();if(backY===null)$("mock").scrollIntoView();else scrollTo({top:backY,behavior:"instant"});backY=null;sync()}
 function clock(){if(!run||run.done)return clearInterval(tick);const s=Math.max(0,Math.round((run.end-Date.now())/1000)),c=$("clock");if(c){c.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;c.classList.toggle("low",s<600)}if(!s){shut();finish()}}
 const right=q=>(run.ans[q.id]||[]).join()===q.a.join();
 // 错题本：n 错过几次，a 最近一次错选，t 最近错的时间，r 之后连续答对几次（2 次算掌握），u 更新时间
@@ -280,7 +280,7 @@ function finish(){
 function result(){
  const n=run.qs.length,s=run.qs.filter(right).length,un=run.qs.filter(q=>!run.ans[q.id]).length,g={};
  run.qs.forEach(q=>{const c=g[q.c]||(g[q.c]=[0,0]);c[1]++;if(right(q))c[0]++});const bad=run.qs.findIndex(q=>!right(q));
- $("exam").innerHTML=`<div class="res"><div><h2>${title(run.src)}</h2><p class="score">${Math.round(s/n*100)+(run.mode==="exam"?" 分":"%")}</p><p>答对 ${s} 题，答错 ${n-s-un} 题，未答 ${un} 题${run.used?`，用时约 ${run.used} 分钟`:""}。</p>${run.mode==="exam"?vs():""}<div class="act"><button class="main" data-x="go" data-i="${bad<0?0:bad}">${bad<0?"查看解析":"从第一道错题开始看"}</button>${run.mode==="exam"?'<button data-x="prog">看准备程度和进步</button>':""}${run.src.f&&!has(sb(run.src))?`<button data-x="buy" data-b="${sb(run.src)}">购买${BK[sb(run.src)].short}全部 5 套，¥200</button>`:""}<button data-x="leave">返回首页</button></div><h3 style="margin:28px 0 8px">各章正确率，从低到高</h3>${Object.entries(g).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([c,v])=>`<div class="cb"><span>${BK[sb(run.src)].ch[c-1]}</span><i><u style="width:${v[0]/v[1]*100}%"></u></i><span>${v[0]} / ${v[1]}</span></div>`).join("")}</div></div>`;scrollTo(0,0)}
+ $("exam").innerHTML=`<div class="res"><div><h2>${title(run.src)}</h2><p class="score">${Math.round(s/n*100)+(run.mode==="exam"?" 分":"%")}</p><p>答对 ${s} 题，答错 ${n-s-un} 题，未答 ${un} 题${run.used?`，用时约 ${run.used} 分钟`:""}。</p>${run.mode==="exam"?vs():""}<div class="act"><button class="main" data-x="go" data-i="${bad<0?0:bad}">${bad<0?"查看解析":"从第一道错题开始看"}</button>${run.mode==="exam"?'<button data-x="prog">看准备程度和进步</button>':""}${run.src.f&&!has(sb(run.src))?`<button data-x="buy" data-b="${sb(run.src)}">购买${BK[sb(run.src)].short}全部 5 套，¥200</button>`:""}<button data-x="leave">返回${BK[bk].short}</button></div><h3 style="margin:28px 0 8px">各章正确率，从低到高</h3>${Object.entries(g).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([c,v])=>`<div class="cb"><span>${BK[sb(run.src)].ch[c-1]}</span><i><u style="width:${v[0]/v[1]*100}%"></u></i><span>${v[0]} / ${v[1]}</span></div>`).join("")}</div></div>`;scrollTo(0,0)}
 
 // ---- 成绩记录和进步曲线（只记限时考试）----
 let synced=false;
@@ -453,7 +453,9 @@ function jump(){
 
 // ---- 错题本 ----
 let V=null;
+let backY=null; // 从错题本返回时，回到打开前的位置
 async function book(){
+ backY=scrollY;
  show("<h2>正在打开错题本</h2><p>请稍等。</p>");
  try{if(pend)await boot().catch(()=>{});const qs=await pool(bk);V={b:bk,qs:new Map(qs.map(q=>[q.id,q])),c:0,two:false,max:30};shut();document.body.classList.add("testing");$("exam").hidden=false;shelf();scrollTo(0,0)}
  catch(e){if(e.status===403){await check();draw()}note("没有打开",esc(msg(e)))}}
@@ -463,7 +465,7 @@ function shelf(){
   C=cnt(q=>q.c),T=cnt(q=>q.t),two=every.filter(q=>m[q.id].n>1).length,blank=every.filter(q=>m[q.id].a&&!m[q.id].a.length).length;
  if(V.c&&!C.some(x=>+x[0]===V.c))V.c=0;if(!two)V.two=false;
  const list=pickw(),one=q=>{const o=m[q.id],a=o.a||[];return `<details class="wq"><summary><span>${esc(q.s)}</span><small>${TY[q.t]}，错 ${o.n} 次${o.r?"，已答对 1 次":""}</small></summary>${q.k?`<p class="case">${esc(q.k)}</p>`:""}<ol>${q.o.map((t,i)=>{const y=q.a.includes(i),w=a.includes(i);return `<li class="${y?"y":w?"n":""}"><b>${L[i]}</b><span>${esc(t)}</span>${y||w?`<i>${y?(w?"正确，您选了":"正确"):"您选了"}</i>`:""}</li>`}).join("")}</ol>${o.a&&!a.length?'<p class="key">最近一次没有作答。</p>':""}<p>${esc(q.e)}</p><button data-x="known" data-q="${q.id}">已掌握，移出</button></details>`};
- $("exam").innerHTML=`<div class="bar"><b>${B.short}错题本</b><button data-x="leave">返回首页</button></div><div class="res book"><div><h2>${n?`还有 ${n} 道错题`:"没有错题"}</h2>${n?`<p>${C[0][1]>1?`错题最多的是${C.slice(0,3).filter(x=>x[1]>1).map(([c,k])=>`“${B.ch[c-1]}”（${k} 题）`).join("、")}。`:""}${T.length>1?`按题型看，${TY[T[0][0]]}错得最多，占 ${Math.round(T[0][1]/n*100)}%。`:""}${two?`有 ${two} 题错过 2 次以上，建议先复习这些。`:""}${blank?`有 ${blank} 题是没有作答。`:""}</p>`:`<p>${done?"错题都已掌握。":"做完限时考试或逐题练习后，答错的题会自动收进这里。"}</p>`}<p class="key">同一题重练时连续答对 2 次，就算掌握并移出。已掌握 ${done} 题。</p>
+ $("exam").innerHTML=`<div class="bar"><b>${B.short}错题本</b><button data-x="leave">返回${BK[bk].short}</button></div><div class="res book"><div><h2>${n?`还有 ${n} 道错题`:"没有错题"}</h2>${n?`<p>${C[0][1]>1?`错题最多的是${C.slice(0,3).filter(x=>x[1]>1).map(([c,k])=>`“${B.ch[c-1]}”（${k} 题）`).join("、")}。`:""}${T.length>1?`按题型看，${TY[T[0][0]]}错得最多，占 ${Math.round(T[0][1]/n*100)}%。`:""}${two?`有 ${two} 题错过 2 次以上，建议先复习这些。`:""}${blank?`有 ${blank} 题是没有作答。`:""}</p>`:`<p>${done?"错题都已掌握。":"做完限时考试或逐题练习后，答错的题会自动收进这里。"}</p>`}<p class="key">同一题重练时连续答对 2 次，就算掌握并移出。已掌握 ${done} 题。</p>
 ${n?`<h3>各章错题数</h3>${C.map(([c,k])=>`<div class="cb"><span>${B.ch[c-1]}</span><i><u style="width:${k/C[0][1]*100}%"></u></i><span>${k} 题</span></div>`).join("")}<div class="act vf"><select id="vc" aria-label="选择章节"><option value="0">全部章节</option>${C.map(([c,k])=>`<option value="${c}" ${+c===V.c?"selected":""}>${B.ch[c-1]}（${k}）</option>`).join("")}</select><button data-x="vn" aria-pressed="${V.two}" ${two?"":"disabled"}>只看错 2 次以上</button><button class="main" data-x="wrong" ${list.length?"":"disabled"}>重练这 ${list.length} 题</button></div><p class="key">先自己想答案，再点开题目看解析。</p>${list.slice(0,V.max).map(one).join("")||"<p>这个条件下没有错题。</p>"}${list.length>V.max?`<button data-x="vmore">再显示 ${Math.min(30,list.length-V.max)} 题</button>`:""}`:""}</div></div>`}
 document.addEventListener("change",e=>{if(e.target.id==="vc"){V.c=+e.target.value;V.max=30;shelf();$("vc").focus({preventScroll:true})}});
 
