@@ -337,14 +337,14 @@ function progress(b){
 
 // ---- 记忆卡：CN 是各科的张数，没有的科目不显示 ----
 // 每张：l 记牢程度 0-5，d 下次复习日，f 第一次学的日子，u 更新时间
-const CN={"y2": 260},dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
+const CN={"y1": 180, "y2": 260, "fg": 200, "zh": 340},dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
 let D=null;
 // 选“记住了”以后的程度：新卡隔 3 天，刚才不会的隔 1 天，以后逐级拉长
 const up=o=>o?Math.min(5,o.l+1):2;
 const cs=(b=bk)=>LS.get(uk("card",b),{});
 // 今天还要做几张：到期的，加上当天的新卡名额
 function cardsLeft(b=bk){const c=cs(b),v=Object.values(c),t=dn();return {due:v.filter(o=>o.d<=t).length,fresh:Math.max(0,Math.min(quota(b)-v.filter(o=>o.f===t).length,CN[b]-v.length)),seen:v.length,firm:v.filter(o=>o.l>2).length}}
-function quota(b){const p=LS.get(uk("plan"),null);if(!p||!p.b.includes(b))return 15;const left=p.e-dn(),v=Object.values(cs(b)).filter(o=>o.f<dn()).length;return left<1?15:Math.min(25,Math.max(5,Math.ceil((CN[b]-v)/Math.max(1,left-14))))}
+function quota(b){const p=LS.get(uk("plan"),null);if(!p||!p.b.includes(b))return 15;const left=p.e-dn(),v=Object.values(cs(b)).filter(o=>o.f<dn()).length;return left<1?15:Math.min(25,Math.max(p.b.filter(k=>CN[k]).length>2?3:5,Math.ceil((CN[b]-v)/Math.max(1,left-14))))}
 function deal(extra=0){
  const c=cs(),t=dn(),ch=+$("cch").value,all=JSON.parse($("cdata").textContent).map(([id,c,q,a,x])=>({id,c,q,a,x})).filter(k=>!ch||k.c===ch),
   due=all.filter(k=>c[k.id]&&c[k.id].d<=t).sort((x,y)=>c[x.id].d-c[y.id].d),fresh=all.filter(k=>!c[k.id]);
