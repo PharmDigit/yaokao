@@ -77,7 +77,7 @@ gtag('js', new Date());
 <footer class="band"><div class="in">药考题铺由 PharmDigit 制作，是独立练习网站，与国家药品监督管理局、人事考试机构没有关联。内容仅供备考学习，不作为用药建议。联系邮箱：support@pharmdigit.com。<a href="baokao.html">报考指南</a>，<a href="guide.html">使用手册</a>。本网站使用 Google Analytics 统计访问和操作次数，不发送您的手机号、邮箱或答题内容。</div></footer>
 <dialog id="dlg" aria-live="polite"></dialog>
 <main id="exam" hidden></main>
-<script src="app.js?v=c5ef36a5"></script>
+<script src="app.js?v=062d4b3e"></script>
 <script>
 {
 const S=[["y1","药学专业知识（一）","药剂、药化、药动学和药品质量的基础与计算"],["y2","药学专业知识（二）","各系统用药的选择、不良反应和相互作用"],["fg","药事管理与法规","药品管理法、处方管理和特殊药品管理"],["zh","药学综合知识与技能","用药指导、常见病与慢病管理、临床计算"]];
@@ -95,7 +95,7 @@ function draw(){
  $("q").innerHTML=`<p class="meta">${S.find(s=>s[0]===q[1])[1]}　第 ${at+1} / ${set.length} 题　${multi?"多选题":"单选题"}</p><p class="stem">${q[2]}</p>`+
  q[3].map((o,i)=>{const y=a&&q[4].includes(i),n=a&&!y&&a.includes(i);return `<button class="opt ${y?"y":n?"n":""}" data-o="${i}" aria-pressed="${sel.includes(i)}" ${a?"disabled":""}><b>${L[i]}</b><span>${o}</span>${y?"<i>正确</i>":n?"<i>误选</i>":""}</button>`}).join("")+
  (a?`<div class="exp"><b>${ok(q)?"答对了":"答错了"}，答案 ${q[4].map(i=>L[i]).join("")}</b><p>${q[5]}</p></div>`:"")+
- `<div class="act">${a?`<button class="main" data-n="1" ${at===set.length-1?"disabled":""}>下一题</button><button data-again>重做本题</button>`:`<button class="main" data-sub ${tmp.length?"":"disabled"}>提交答案</button>`}<button data-n="-1" ${at?"":"disabled"}>上一题</button></div>`;
+ `<div class="act"><button data-n="-1" ${at?"":"disabled"}>上一题</button>${a?`<button data-again>重做本题</button><button class="main" data-n="1" ${at===set.length-1?"disabled":""}>下一题</button>`:`<button class="main" data-sub ${tmp.length?"":"disabled"}>提交答案</button>`}</div>`;
  $("pills").innerHTML=set.map((x,i)=>{const d=A[x[0]];return `<button class="pill ${d?"done":""}" data-i="${i}" aria-current="${i===at}" aria-label="第${i+1}题${d?(ok(x)?"，答对":"，答错"):""}">${d?(ok(x)?"✓":"✗"):i+1}</button>`}).join("");
  const d=Q.filter(x=>A[x[0]]).length,w=wrong().length;
  $("sDone").textContent=d+"/"+Q.length;$("sRate").textContent=d?Math.round((d-w)/d*100)+"%":"–";$("sWrong").textContent=w;$("redo").disabled=!w;
