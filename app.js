@@ -347,7 +347,7 @@ function progress(b){
 
 // ---- 记忆卡：CN 是各科的张数，没有的科目不显示 ----
 // 每张：l 记牢程度 0-5，d 下次复习日，f 第一次学的日子，u 更新时间
-const CN={"y1": 180, "y2": 260, "fg": 200, "zh": 340},dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
+const CN={"y1": 270, "y2": 260, "fg": 200, "zh": 340},dn=(t=Date.now())=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5),dt=n=>{const d=new Date(n*864e5);return `${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`},GAP=[0,1,3,7,14,30];
 let D=null;
 // 选“记住了”以后的程度：新卡隔 3 天，刚才不会的隔 1 天，以后逐级拉长
 const up=o=>o?Math.min(5,o.l+1):2;
@@ -356,7 +356,7 @@ const cs=(b=bk)=>LS.get(uk("card",b),{});
 function cardsLeft(b=bk){const c=cs(b),v=Object.values(c),t=dn();return {due:v.filter(o=>o.d<=t).length,fresh:Math.max(0,Math.min(quota(b)-v.filter(o=>o.f===t).length,CN[b]-v.length)),seen:v.length,firm:v.filter(o=>o.l>2).length}}
 function quota(b){const p=LS.get(uk("plan"),null);if(!p||!p.b.includes(b))return 15;const left=p.e-dn(),v=Object.values(cs(b)).filter(o=>o.f<dn()).length;return left<1?15:Math.min(25,Math.max(p.b.filter(k=>CN[k]).length>2?3:5,Math.ceil((CN[b]-v)/Math.max(1,left-14))))}
 function deal(extra=0){
- const c=cs(),t=dn(),ch=+$("cch").value,all=JSON.parse($("cdata").textContent).map(([id,c,q,a,x])=>({id,c,q,a,x})).filter(k=>!ch||k.c===ch),
+ const c=cs(),t=dn(),ch=+$("cch").value,all=JSON.parse($("cdata").textContent).map(([id,c,q,a,x,h])=>({id,c,q,a,x,h})).filter(k=>!ch||k.c===ch),
   due=all.filter(k=>c[k.id]&&c[k.id].d<=t).sort((x,y)=>c[x.id].d-c[y.id].d),fresh=all.filter(k=>!c[k.id]);
  if(!ch){const nth={};all.forEach(k=>k.n=nth[k.c]=(nth[k.c]||0)+1);fresh.sort((x,y)=>x.n-y.n||x.c-y.c)} // 各章轮流出新卡
  D={ch,total:0,key:uk("card",bk),q:[...due,...fresh.slice(0,ch?fresh.length:extra||cardsLeft().fresh)],open:false,n:0};D.total=D.q.length}
@@ -372,7 +372,7 @@ function deck(){
   $("deck").innerHTML=`<div class="fin">${D.n?`<div class="rain" aria-hidden="true">${Array.from({length:22},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*83)%900}ms;--c:${["#c92a1e","#0b7a6b","#fff","#2f4fc4"][i%4]}"></i>`).join("")}</div>`:""}<svg class="cap" viewBox="0 0 120 120" aria-hidden="true"><use href="#kwin"/></svg><h2>${D.n?`${D.n} 张，全部搞定！`:ch?"这一章暂时没有要背的":"今天的卡都背完啦"}</h2><p>${n?`明天有 ${n} 张要复习，记得回来。`:"明天没有要复习的卡。"}${fresh?`还有 ${fresh} 张没见过面。`:"所有卡都见过面了。"}</p><div class="act">${ch?'<button class="main" data-x="callall">回到今天的卡片</button>':fresh?'<button class="main" data-x="cmore">再来 10 张</button>':""}<a class="btn" href="#mock">去做题</a></div></div>`;return}
  const now=$("deck").querySelector(".kard");if(now&&now.dataset.id===k.id&&!now.dataset.out){D.open=now.classList.contains("open");return} // 同一张卡不重画，免得翻回去
  const seen=cs()[k.id],name=BK[bk].ch[k.c-1],side=(cls,h,hid)=>`<span class="side ${cls}" aria-hidden="${hid}">${h}</span>`;
- $("deck").innerHTML=`<div class="pile">${D.q.length>2?`<span class="under u2 h${D.q[2].c}"></span>`:""}${nx?`<span class="under h${nx.c}"></span>`:""}<button class="kard h${k.c}" data-id="${k.id}" data-x="flip" aria-pressed="false">${side("front",`<span class="tag">${esc(name)}</span>${pic(k.c)}<span class="cq">${esc(k.q)}</span><span class="tip">${seen?"又见面了，还记得吗？":"先猜一猜，再点卡片"}</span>`,false)}${side("back",`<span class="tag">答案</span><span class="ans">${esc(k.a)}</span><span class="why"><svg viewBox="0 0 120 120"><use href="#k${k.c}"/></svg><span>${esc(k.x)}</span></span>`,true)}<span class="stamp no">不会</span><span class="stamp yes">记住了</span></button></div>
+ $("deck").innerHTML=`<div class="pile">${D.q.length>2?`<span class="under u2 h${D.q[2].c}"></span>`:""}${nx?`<span class="under h${nx.c}"></span>`:""}<button class="kard h${k.c}" data-id="${k.id}" data-x="flip" aria-pressed="false">${side("front",`<span class="tag">${esc(name)}${k.h?"　难题":""}</span>${pic(k.c)}<span class="cq">${esc(k.q)}</span><span class="tip">${seen?"又见面了，还记得吗？":"先猜一猜，再点卡片"}</span>`,false)}${side("back",`<span class="tag">答案</span><span class="ans">${esc(k.a)}</span><span class="why"><svg viewBox="0 0 120 120"><use href="#k${k.c}"/></svg><span>${esc(k.x)}</span></span>`,true)}<span class="stamp no">不会</span><span class="stamp yes">记住了</span></button></div>
 <div class="act one"><button class="main" data-x="flip">翻开看答案</button></div><div class="rate" hidden><button data-x="rate" data-i="0"><b>不会</b><span>一会儿再来</span></button><button data-x="rate" data-i="1"><b>有点模糊</b><span>明天再来</span></button><button class="main" data-x="rate" data-i="2"><b>记住了！</b><span>${seen&&!seen.l?"明天再来":GAP[up(seen)]+" 天后再来"}</span></button></div>`}
 function flip(){
  const c=$("deck").querySelector(".kard");if(!c||c.dataset.out)return;const o=D.open=!D.open;
